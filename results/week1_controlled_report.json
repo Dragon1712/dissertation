@@ -1,0 +1,49 @@
+{
+  "data_type": "controlled_synthetic_weather_ensemble",
+  "scenario_count": 20,
+  "grid_shape": [
+    31,
+    41
+  ],
+  "longitude_range": [
+    120.0,
+    130.0
+  ],
+  "latitude_range": [
+    25.0,
+    35.0
+  ],
+  "time_step_hours": 6,
+  "route": [
+    [
+      120.0,
+      27.0
+    ],
+    [
+      124.0,
+      27.0
+    ],
+    [
+      128.0,
+      27.0
+    ],
+    [
+      130.0,
+      27.0
+    ]
+  ],
+  "speed_knots": [
+    15.0,
+    15.0,
+    15.0
+  ],
+  "feasible": true,
+  "constraint_violation": 0.0,
+  "expected_fuel": 415.8049042831599,
+  "expected_time_hours": 35.150244900490286,
+  "expected_operational_loss": 767.3286941346538,
+  "cvar_operational_loss": 769.6874451001579,
+  "mean_scenario_risk": 0.021340846591001772,
+  "max_scenario_risk": 0.025015070023398093,
+  "elevated_wind_scenario_count": 4
+}

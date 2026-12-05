@@ -1,0 +1,6641 @@
+{
+  "experiment": "week5_cooperative_search_ablation",
+  "data_type": "controlled_synthetic_weather_ensemble",
+  "variants": [
+    "independent",
+    "without_synchronization",
+    "without_local_mutation",
+    "full_cooperative"
+  ],
+  "scenario_count": 20,
+  "population_size": 40,
+  "generations": 20,
+  "independent_runs_per_variant": 10,
+  "same_evaluation_budget": true,
+  "reference_point": [
+    1000.0,
+    100.0,
+    1200.0
+  ],
+  "approximate_reference_front_size": 528,
+  "summary": {
+    "independent": {
+      "hypervolume": {
+        "mean": 21148445.1366734,
+        "median": 21199744.61346491,
+        "std": 666548.2432458429,
+        "min": 19588390.227559905,
+        "max": 21973637.414558996
+      },
+      "igd_plus": {
+        "mean": 1.6810843345801985,
+        "median": 1.478364615752861,
+        "std": 1.2980822939853218,
+        "min": 0.5405461143344301,
+        "max": 5.015152348073214
+      },
+      "feasible_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evaluation_count": {
+        "mean": 840.0,
+        "median": 840.0,
+        "std": 0.0,
+        "min": 840.0,
+        "max": 840.0
+      },
+      "elapsed_seconds": {
+        "mean": 11.89031163000036,
+        "median": 11.945412100001704,
+        "std": 0.8128145379427669,
+        "min": 10.250654899980873,
+        "max": 13.19348999997601
+      }
+    },
+    "without_synchronization": {
+      "hypervolume": {
+        "mean": 20951680.01272652,
+        "median": 21290232.070249733,
+        "std": 1169245.1155918164,
+        "min": 18809131.803931907,
+        "max": 22702080.554135546
+      },
+      "igd_plus": {
+        "mean": 2.275956839083478,
+        "median": 1.2067346381576414,
+        "std": 2.278618447776308,
+        "min": 0.36362638345710807,
+        "max": 7.28461300744381
+      },
+      "feasible_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evaluation_count": {
+        "mean": 840.0,
+        "median": 840.0,
+        "std": 0.0,
+        "min": 840.0,
+        "max": 840.0
+      },
+      "elapsed_seconds": {
+        "mean": 12.15256539999973,
+        "median": 12.424725450022379,
+        "std": 0.7710375652640598,
+        "min": 10.440500499971677,
+        "max": 12.81232089997502
+      }
+    },
+    "without_local_mutation": {
+      "hypervolume": {
+        "mean": 21131200.52237334,
+        "median": 21308473.930631798,
+        "std": 1018691.4939139498,
+        "min": 19233613.084954705,
+        "max": 22707558.27321711
+      },
+      "igd_plus": {
+        "mean": 2.0859269436177543,
+        "median": 1.1899471500648433,
+        "std": 2.1546047770896273,
+        "min": 0.4382591681348336,
+        "max": 6.084099693042478
+      },
+      "feasible_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evaluation_count": {
+        "mean": 840.0,
+        "median": 840.0,
+        "std": 0.0,
+        "min": 840.0,
+        "max": 840.0
+      },
+      "elapsed_seconds": {
+        "mean": 12.111224760004552,
+        "median": 12.2610678000201,
+        "std": 0.8090428710203953,
+        "min": 10.453791700012516,
+        "max": 12.960370500048157
+      }
+    },
+    "full_cooperative": {
+      "hypervolume": {
+        "mean": 21495355.88454914,
+        "median": 21364296.491984427,
+        "std": 1106598.6437824564,
+        "min": 19424122.0154772,
+        "max": 23571680.83526583
+      },
+      "igd_plus": {
+        "mean": 1.4232709434534145,
+        "median": 1.090154535328082,
+        "std": 1.3741182054879872,
+        "min": 0.3899680861232044,
+        "max": 5.040559459177433
+      },
+      "feasible_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evaluation_count": {
+        "mean": 840.0,
+        "median": 840.0,
+        "std": 0.0,
+        "min": 840.0,
+        "max": 840.0
+      },
+      "elapsed_seconds": {
+        "mean": 12.736302880005677,
+        "median": 13.855987800023286,
+        "std": 1.8391225036264773,
+        "min": 8.999855699948967,
+        "max": 14.251080199959688
+      }
+    }
+  },
+  "pairwise_comparisons": [
+    {
+      "metric": "final_hypervolume",
+      "full_variant": "full_cooperative",
+      "other_variant": "independent",
+      "full_better_count": 6,
+      "tie_count": 0,
+      "full_better_rate": 0.6,
+      "mean_difference": 346910.7478757426,
+      "median_difference": 428609.5144942552,
+      "sign_test_p_value": 0.75390625
+    },
+    {
+      "metric": "final_igd_plus",
+      "full_variant": "full_cooperative",
+      "other_variant": "independent",
+      "full_better_count": 6,
+      "tie_count": 0,
+      "full_better_rate": 0.6,
+      "mean_difference": 0.25781339112678364,
+      "median_difference": 0.7578979247546626,
+      "sign_test_p_value": 0.75390625
+    },
+    {
+      "metric": "final_hypervolume",
+      "full_variant": "full_cooperative",
+      "other_variant": "without_synchronization",
+      "full_better_count": 6,
+      "tie_count": 0,
+      "full_better_rate": 0.6,
+      "mean_difference": 543675.8718226257,
+      "median_difference": 779059.7916134503,
+      "sign_test_p_value": 0.75390625
+    },
+    {
+      "metric": "final_igd_plus",
+      "full_variant": "full_cooperative",
+      "other_variant": "without_synchronization",
+      "full_better_count": 5,
+      "tie_count": 0,
+      "full_better_rate": 0.5,
+      "mean_difference": 0.8526858956300638,
+      "median_difference": 0.11220441067003692,
+      "sign_test_p_value": 1.0
+    },
+    {
+      "metric": "final_hypervolume",
+      "full_variant": "full_cooperative",
+      "other_variant": "without_local_mutation",
+      "full_better_count": 4,
+      "tie_count": 0,
+      "full_better_rate": 0.4,
+      "mean_difference": 364155.36217579915,
+      "median_difference": -189673.05028292537,
+      "sign_test_p_value": 0.75390625
+    },
+    {
+      "metric": "final_igd_plus",
+      "full_variant": "full_cooperative",
+      "other_variant": "without_local_mutation",
+      "full_better_count": 4,
+      "tie_count": 0,
+      "full_better_rate": 0.4,
+      "mean_difference": 0.66265600016434,
+      "median_difference": -0.1779699344784681,
+      "sign_test_p_value": 0.75390625
+    }
+  ],
+  "runs": [
+    {
+      "variant": "full_cooperative",
+      "run": 1,
+      "seed": 5001,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.580731299996842,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 16939415.51255607
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 17863141.691185836
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 20761685.49656937
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 20939604.45918222
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 21025808.13244296
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 21050667.612822138
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 28,
+          "hypervolume": 21132694.84907095
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 38,
+          "hypervolume": 21146373.20672628
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21153629.762721103
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21203858.43939551
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21222442.682532616
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21228390.61830256
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21340935.40870547
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21363617.801361784
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21373435.07835582
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21376415.354621116
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21374849.698344164
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21378849.358520593
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21440965.597335856
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21438745.7220544
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21742708.731321856
+        }
+      ],
+      "final_hypervolume": 21742708.731321856,
+      "final_igd_plus": 0.6767062253002273
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 2,
+      "seed": 5002,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 13.969060400035232,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15865458.676869616
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 16982159.11386732
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 17190322.15184939
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 17294019.501633745
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 19,
+          "hypervolume": 17888156.197521694
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 25,
+          "hypervolume": 18772201.27846641
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 38,
+          "hypervolume": 18801668.86503596
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18813921.088030614
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18822579.224796645
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18843918.053806588
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19112903.057301432
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19400385.248745523
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19404604.865482267
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19408564.115640916
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19411850.35851948
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19423598.449460223
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19420735.491675075
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19419992.788927592
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19423637.587932814
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19423064.890907057
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19424122.0154772
+        }
+      ],
+      "final_hypervolume": 19424122.0154772,
+      "final_igd_plus": 5.040559459177433
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 3,
+      "seed": 5003,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.053169600025285,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 18155608.75621233
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 7,
+          "hypervolume": 19029891.134605534
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 20181108.942680113
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 20268124.379440434
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 28,
+          "hypervolume": 20360306.97755324
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 33,
+          "hypervolume": 20660647.580209307
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21247715.55808766
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21255068.895838805
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21263510.332613967
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22000991.101900466
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22007273.813000742
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22519680.62620614
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22521182.44132693
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22521910.579298593
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22524419.348541886
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22524888.770862453
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22524793.56157703
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22569074.767537657
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 23566148.23211495
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 23569083.562249005
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 23571680.83526583
+        }
+      ],
+      "final_hypervolume": 23571680.83526583,
+      "final_igd_plus": 0.5301692900413777
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 4,
+      "seed": 5004,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.417423200036865,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 17610105.06013698
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 19301308.83802592
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 19495381.76434958
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 25,
+          "hypervolume": 19782926.61413994
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 36,
+          "hypervolume": 20271719.49582673
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20282350.35184259
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20290366.494117346
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20290697.811146345
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20301374.380374663
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20306888.403246492
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20301695.97819615
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20320812.074920308
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20331531.409317285
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20337596.50606077
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21413629.293687098
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21416350.98716551
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21420048.785977136
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21430883.64820301
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21427773.661193557
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21424947.540078126
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21433907.665575854
+        }
+      ],
+      "final_hypervolume": 21433907.665575854,
+      "final_igd_plus": 1.0436761009927817
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 5,
+      "seed": 5005,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 14.167844799987506,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 16375853.702090336
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 16428313.62325403
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 17405061.761156045
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 8,
+          "hypervolume": 17563157.169621136
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 18029993.64295558
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 18664096.552133515
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 39,
+          "hypervolume": 18691340.11099158
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18695967.990833387
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18701693.6710222
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18733953.083708532
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19169625.263841875
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19182338.07232008
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19183728.691135477
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19189826.580054075
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19188821.51855465
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19287702.847892735
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19663479.791552402
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19693663.69183027
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19693597.799353994
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20152098.19420009
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20717960.957890026
+        }
+      ],
+      "final_hypervolume": 20717960.957890026,
+      "final_igd_plus": 2.0361326962241804
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 6,
+      "seed": 5006,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 13.966183100012131,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15636578.76756052
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 19,
+          "hypervolume": 18304048.759760648
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 18477181.80959654
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 18584847.861244828
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 34,
+          "hypervolume": 19184797.541586526
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19210944.956947207
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19321786.406660043
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19330960.516994048
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19328522.04074035
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20013652.976954903
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20018077.73338424
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20021099.918817822
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20024336.88088123
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20020746.43391694
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20029434.965555716
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20028808.23939057
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20829986.052657373
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20923895.476781804
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20920348.896503266
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21052744.73224757
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21049980.534119368
+        }
+      ],
+      "final_hypervolume": 21049980.534119368,
+      "final_igd_plus": 1.4666971634390578
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 7,
+      "seed": 5007,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 14.251080199959688,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 17148846.7038012
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 17273919.11048721
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 19163415.194682337
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 19360044.234199047
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 30,
+          "hypervolume": 19464424.13058923
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19509518.129317813
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19516710.71589539
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19536477.369541515
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22380433.627983868
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22400115.79011589
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22401511.150641218
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22413958.357149653
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22419992.96652311
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22425493.487526976
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22432821.870050833
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22423044.9745217
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22432561.945847258
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22437039.046568416
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22451132.27745425
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22449549.913744967
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22448575.469277684
+        }
+      ],
+      "final_hypervolume": 22448575.469277684,
+      "final_igd_plus": 0.3899680861232044
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 8,
+      "seed": 5008,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 13.74579250003444,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 16374152.55498472
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 16632127.982757524
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 19598579.362501357
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 19867846.18848863
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 27,
+          "hypervolume": 19931839.22200462
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 38,
+          "hypervolume": 19962062.290072046
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19989326.454078622
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19997017.605656907
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20004041.79080627
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20007418.78825327
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20009680.746810053
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20021755.200137082
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20087844.91769303
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20369288.046192553
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20366941.907439172
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20364574.823026776
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20366948.245155826
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20368286.961293772
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20376292.251543872
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21288325.060773026
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21294685.318393003
+        }
+      ],
+      "final_hypervolume": 21294685.318393003,
+      "final_igd_plus": 1.1366329696633821
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 9,
+      "seed": 5009,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 14.211888000019826,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 7,
+          "hypervolume": 18227981.224552058
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 18374256.12716627
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 18711091.112959348
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 18897576.401898537
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 31,
+          "hypervolume": 18935555.388865493
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19629667.67270197
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19726180.602934867
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19732056.738360707
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19735840.739133507
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19852507.983023606
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19993634.48215835
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20021029.994008277
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20046356.652949758
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20182442.18878717
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20177801.32213609
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20174295.965157952
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20178240.835343633
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20177301.640344933
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21047308.883124027
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21102238.066712953
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21103758.301136136
+        }
+      ],
+      "final_hypervolume": 21103758.301136136,
+      "final_igd_plus": 1.4283444569722255
+    },
+    {
+      "variant": "full_cooperative",
+      "run": 10,
+      "seed": 5010,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 8.999855699948967,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 17939860.209792774
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 18011168.532771036
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 19009478.998303667
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 19160389.720775492
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 30,
+          "hypervolume": 19603281.20485136
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19866093.01623106
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 37,
+          "hypervolume": 20436973.436321445
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20635559.08665313
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21362612.97770542
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21367421.837313324
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21381398.065312594
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21379810.893760018
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22158779.617391177
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22166231.991372243
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22166119.64104613
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22167242.655955374
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22167263.103916533
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22166332.282569036
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22164657.079256266
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22164424.882046506
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22166179.01703448
+        }
+      ],
+      "final_hypervolume": 22166179.01703448,
+      "final_igd_plus": 0.4838229866002749
+    },
+    {
+      "variant": "independent",
+      "run": 1,
+      "seed": 5001,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.659028300025966,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 16939415.51255607
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 19,
+          "hypervolume": 18460589.557054576
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 18573101.998264864
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 19023238.388367847
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 19776392.764148414
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 20109378.457247853
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20146487.74429834
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20156107.323150985
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20156456.059559938
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20155541.86452488
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20155996.96549022
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20288497.385992054
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20288115.536179222
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20709692.964714218
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20715519.651934534
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20713469.264193587
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20759929.17343935
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20761813.750014476
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21280323.913542867
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21331547.4079368
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21331748.63170412
+        }
+      ],
+      "final_hypervolume": 21331748.63170412,
+      "final_igd_plus": 1.6949835044256387
+    },
+    {
+      "variant": "independent",
+      "run": 2,
+      "seed": 5002,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.950169900024775,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15865458.676869616
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 17008901.832248524
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 17555765.76929746
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 18109734.57866674
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 18275380.530097388
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 19057716.168530982
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 35,
+          "hypervolume": 19855594.89491524
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19907429.819113255
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19923294.9860949
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21350049.389070176
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21351617.532295715
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21355458.63648226
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21372242.539444737
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21382517.92967733
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21381295.3000068
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21517121.168570902
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21520162.493205287
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21522943.176643804
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21534214.67790357
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21536216.72136085
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21531002.28346862
+        }
+      ],
+      "final_hypervolume": 21531002.28346862,
+      "final_igd_plus": 0.8568164904281449
+    },
+    {
+      "variant": "independent",
+      "run": 3,
+      "seed": 5003,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.008068800030742,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 18155608.75621233
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 18382409.586075336
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 18703109.173293587
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 18953428.647933535
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 19402780.47723282
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19416699.991095517
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19586900.75811566
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19864705.774737634
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19901123.76062365
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19911410.987503886
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19947560.808601655
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20133049.6181719
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20131722.821085125
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20159195.85029006
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20274891.803849544
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20276748.989095096
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20504033.662817575
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20618336.047601394
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20871382.07675404
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20874875.559219897
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20942323.748588867
+        }
+      ],
+      "final_hypervolume": 20942323.748588867,
+      "final_igd_plus": 2.1849422908034857
+    },
+    {
+      "variant": "independent",
+      "run": 4,
+      "seed": 5004,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 10.250654899980873,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 17610105.06013698
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 19416643.5666126
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 19474794.333672404
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 31,
+          "hypervolume": 19528669.82699149
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19548419.604965884
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19558498.055407304
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19569826.304275684
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19592800.48435107
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20076597.951992232
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20076955.4642316
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20077869.4088208
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20081423.419783734
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20477222.926523678
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20557801.892923333
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20631842.007574804
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20681738.684088964
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20774664.35788537
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20777024.768534824
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20778395.67921038
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20842389.649874926
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20987648.73620508
+        }
+      ],
+      "final_hypervolume": 20987648.73620508,
+      "final_igd_plus": 1.5411946713766953
+    },
+    {
+      "variant": "independent",
+      "run": 5,
+      "seed": 5005,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.546468399988953,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 16375853.702090336
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 17439686.11885366
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 19238484.428228583
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 19369555.5249165
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 24,
+          "hypervolume": 20335286.703748416
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 20636894.961555265
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 35,
+          "hypervolume": 21116883.785086032
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21144198.074400727
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21154425.047820054
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21159949.003707893
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21162508.390643537
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21164666.992701873
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21165002.413823582
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21216510.937880818
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21216508.5253765
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21244768.928983834
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21249686.27175555
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21250980.289556123
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21248060.99358248
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21587914.48641651
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21590307.47709076
+        }
+      ],
+      "final_hypervolume": 21590307.47709076,
+      "final_igd_plus": 0.8518397123740795
+    },
+    {
+      "variant": "independent",
+      "run": 6,
+      "seed": 5006,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.821165100031067,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15636578.76756052
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 16008427.639805863
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 17083702.042065144
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 25,
+          "hypervolume": 17610630.891696207
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17623845.65782536
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17628181.170383554
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17644991.731427718
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17746930.7905284
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17746301.90766473
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17782168.800801728
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17785541.531120263
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17925490.75170297
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17922693.36739618
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17931906.90915037
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17937757.751447305
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 17939604.477549434
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18524237.04705362
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18525591.830796067
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18525840.371157467
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18528117.055908594
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19588390.227559905
+        }
+      ],
+      "final_hypervolume": 19588390.227559905,
+      "final_igd_plus": 5.015152348073214
+    },
+    {
+      "variant": "independent",
+      "run": 7,
+      "seed": 5007,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.940654299978632,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 17148846.7038012
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 18576683.322095532
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 19749587.489917792
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 28,
+          "hypervolume": 19804657.106674302
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19843184.51206571
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20057027.686856933
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20066494.66421163
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20074639.45916541
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20077352.177524976
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20083799.791917212
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20085740.72334664
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20087243.690866113
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20434873.26913734
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20443631.137710758
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20445111.832144246
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20494493.598524347
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20831222.63146113
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21066618.644031387
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21066662.200386643
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21065649.363744512
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21067740.5952257
+        }
+      ],
+      "final_hypervolume": 21067740.5952257,
+      "final_igd_plus": 1.4155345601290266
+    },
+    {
+      "variant": "independent",
+      "run": 8,
+      "seed": 5008,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.302940599969588,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 16374152.55498472
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 17225931.19438564
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 17441653.8724772
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 19695927.559043035
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 20926275.55281353
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 21046963.22399451
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21085687.335846934
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21095960.454277627
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21600081.771468062
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21603120.19107106
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21606256.118337713
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21609142.02028376
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21609086.043566223
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21606435.78843113
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21607561.972167388
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21613906.42844789
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21615716.03332518
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21617356.375555187
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21689461.78950321
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21689791.636445478
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21693290.525771625
+        }
+      ],
+      "final_hypervolume": 21693290.525771625,
+      "final_igd_plus": 0.7129139487517356
+    },
+    {
+      "variant": "independent",
+      "run": 9,
+      "seed": 5009,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.230475999996997,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 7,
+          "hypervolume": 18227981.224552058
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 19625981.36202532
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 19805424.65826659
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 20015861.90624868
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 28,
+          "hypervolume": 20066909.888316646
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20095085.280672524
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20673927.40576044
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20681009.699726943
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20685591.75936014
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20687321.240384772
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20775522.873587098
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20776692.876891255
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20778403.29021906
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20798690.555448573
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20799476.666371625
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20831209.672245048
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21931223.043447524
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21966602.495440993
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21970326.748662576
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21976371.328752168
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21973637.414558996
+        }
+      ],
+      "final_hypervolume": 21973637.414558996,
+      "final_igd_plus": 0.5405461143344301
+    },
+    {
+      "variant": "independent",
+      "run": 10,
+      "seed": 5010,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 13.19348999997601,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 17939860.209792774
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 18035520.232121658
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 18327808.487053886
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 19,
+          "hypervolume": 19588454.881083913
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 35,
+          "hypervolume": 19690320.371548455
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19717926.20550713
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19879344.65212717
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20181376.98805246
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20214692.320684936
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20217065.513130862
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20217688.39879872
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20219423.932344727
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20213830.595875494
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20218354.89248868
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20332256.069556937
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20330338.79490073
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20765222.127173886
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20775487.6023319
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20776116.420704804
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20778176.261766203
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20778361.726560336
+        }
+      ],
+      "final_hypervolume": 20778361.726560336,
+      "final_igd_plus": 1.9969197051055307
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 1,
+      "seed": 5001,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.732699299987871,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 16939415.51255607
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 20144663.48200159
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 20858200.669342965
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 22036255.926136695
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 22091994.7068928
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 22421283.022479884
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 30,
+          "hypervolume": 22495357.67659781
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22528613.5802382
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22540244.73310469
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22552984.892875977
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22556775.71153515
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22555884.689131606
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22571636.58706386
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22569830.696773976
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22570060.635286912
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22571863.528324198
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22578060.766415734
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22664049.97688607
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22664401.273579724
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22669251.14044167
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22707558.27321711
+        }
+      ],
+      "final_hypervolume": 22707558.27321711,
+      "final_igd_plus": 0.4382591681348336
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 2,
+      "seed": 5002,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.338786800042726,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15865458.676869616
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 16628855.420859056
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 17833221.060687978
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 17907711.41394699
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 18009038.543058198
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 23,
+          "hypervolume": 19683099.9290386
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 36,
+          "hypervolume": 19898594.821838573
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19910041.77546963
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19913241.33156207
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19923257.987756692
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20145828.823435828
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20151277.442826208
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20152800.8743245
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20182242.339526203
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20180179.03500632
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20183525.11625119
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20183957.743550554
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20182820.316002443
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20512277.864175003
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20509673.859956164
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20514955.08494557
+        }
+      ],
+      "final_hypervolume": 20514955.08494557,
+      "final_igd_plus": 2.25238979623676
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 3,
+      "seed": 5003,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.078946199966595,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 18155608.75621233
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 18356416.064787876
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 19408520.682390325
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 19555956.669526227
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 24,
+          "hypervolume": 19964533.868121326
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 37,
+          "hypervolume": 20125839.362254076
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20139947.142704077
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20456590.06174451
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21311594.55159705
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21326003.151533958
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21331820.096770756
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21347282.650467075
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21349787.112083547
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21353869.571038224
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21357208.868300162
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21358860.14088184
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21357524.574585397
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21360990.88338741
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21359354.08545868
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21429935.13339331
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21432174.924754325
+        }
+      ],
+      "final_hypervolume": 21432174.924754325,
+      "final_igd_plus": 0.98736441747658
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 4,
+      "seed": 5004,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 10.453791700012516,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 17610105.06013698
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 17707326.42402092
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 18848639.851293273
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 22,
+          "hypervolume": 18911264.216985874
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 34,
+          "hypervolume": 18949290.04592933
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18969202.429753806
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18982979.67230928
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18983510.504594877
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20120154.961543813
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20146400.46951045
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20419122.884145834
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20596798.15633988
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20597219.0401923
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20598834.28305757
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20595892.454375647
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20946119.98560386
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20953253.441124313
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20962234.513840664
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21667370.568220064
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21656275.53757388
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21718576.098187253
+        }
+      ],
+      "final_hypervolume": 21718576.098187253,
+      "final_igd_plus": 0.8247106466737852
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 5,
+      "seed": 5005,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.692508900014218,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 16375853.702090336
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 19028556.12671167
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 19262145.382029884
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 19325018.30599738
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 20000269.271106042
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 25,
+          "hypervolume": 20696478.241402775
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20765735.545767978
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20820988.787501648
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20823571.514646105
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20833556.715973087
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20832016.343832687
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20834805.366045855
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20835581.570731685
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20839866.472488046
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20832152.70592822
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21304926.68081136
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21312715.03347838
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21302873.48217701
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21308216.471418582
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21314084.553254243
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21318879.673619762
+        }
+      ],
+      "final_hypervolume": 21318879.673619762,
+      "final_igd_plus": 1.1346575763504407
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 6,
+      "seed": 5006,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.176314799988177,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15636578.76756052
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 17684709.573943995
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 17882885.566310473
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 24,
+          "hypervolume": 18416102.61441803
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 31,
+          "hypervolume": 18508178.32538265
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18586055.604229648
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18611345.041208573
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18623766.702535793
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19083741.77090495
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19085392.39269441
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19084178.934090033
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19084176.578398347
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19085293.15301196
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19215867.12024425
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19215844.528104268
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19216872.15027193
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19217880.54280986
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19220164.576341175
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19219517.804337278
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19214943.351332963
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19233613.084954705
+        }
+      ],
+      "final_hypervolume": 19233613.084954705,
+      "final_igd_plus": 6.084099693042478
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 7,
+      "seed": 5007,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.183348799997475,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 17148846.7038012
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 17177426.914136212
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 23,
+          "hypervolume": 17873872.293785714
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 18059580.701784622
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 18427101.443660516
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18693274.65093308
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18729972.096680906
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18732332.239212047
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18741602.295653783
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18869051.459029987
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18880134.32757267
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18883032.54885518
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18882922.72485779
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19117154.675810613
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19425807.6681128
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19514698.22238899
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19516083.07059019
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19665083.05787026
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19660338.818065204
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19701052.1193674
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19872148.85186646
+        }
+      ],
+      "final_hypervolume": 19872148.85186646,
+      "final_igd_plus": 6.044827837360883
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 8,
+      "seed": 5008,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.79528780002147,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 16374152.55498472
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 17115844.756459106
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 18428474.675048344
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 20503942.144073248
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 25,
+          "hypervolume": 20550388.02847692
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 33,
+          "hypervolume": 21355450.299483344
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21377338.32949554
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21400292.230258107
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21402847.028417923
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21399613.63700432
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21406752.037006635
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21408153.208783973
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21410361.131944463
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21408953.32661613
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21412025.408515103
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21438514.08283078
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22014372.20184134
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22013352.944549505
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22016495.0247158
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22020102.64078324
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22017595.075453833
+        }
+      ],
+      "final_hypervolume": 22017595.075453833,
+      "final_igd_plus": 0.5563535347882544
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 9,
+      "seed": 5009,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.960370500048157,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 7,
+          "hypervolume": 18227981.224552058
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 18703885.286361687
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 18957354.34247189
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 19984533.33221616
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20023300.985228196
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20048259.765487365
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20057236.774349384
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20893551.418274127
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20898556.84531095
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20899820.3607962
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21161368.02493504
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21178022.263212785
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21177923.624448203
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21173994.33959148
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21175792.088435866
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21185714.449406855
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21184994.10716932
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21188998.139808882
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21196532.699453585
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21196721.452607997
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21198435.96909059
+        }
+      ],
+      "final_hypervolume": 21198435.96909059,
+      "final_igd_plus": 1.2913700423342858
+    },
+    {
+      "variant": "without_local_mutation",
+      "run": 10,
+      "seed": 5010,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.700192799966317,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 17939860.209792774
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 18098197.978322726
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 18255505.44139824
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 16,
+          "hypervolume": 19066051.834054887
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 30,
+          "hypervolume": 19358414.990850434
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 34,
+          "hypervolume": 19557204.642172873
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 38,
+          "hypervolume": 19572060.29295844
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19588723.6502168
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19832228.839651737
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19880466.018299054
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19886768.254479326
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19893000.145316914
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19895141.87790308
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19900230.680950306
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20687788.901734255
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20696206.1932981
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21008324.42766404
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21080171.27508923
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21083123.41715692
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21079892.11708668
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21298068.187643833
+        }
+      ],
+      "final_hypervolume": 21298068.187643833,
+      "final_igd_plus": 1.2452367237792457
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 1,
+      "seed": 5001,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.549926200008485,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 16939415.51255607
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 17863247.64296827
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 18512631.33055479
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 18608330.11593364
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 18681442.775747985
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 19093856.969310492
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 19413523.136554774
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19432380.960741132
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19433445.351670213
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20041321.815398067
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20045822.685155727
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20052814.279024485
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20561891.52611614
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20563178.78722802
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20822450.74740232
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20823583.948949113
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20821728.55370349
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20820139.66201102
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20823234.8013934
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20821422.14728817
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20825264.65296299
+        }
+      ],
+      "final_hypervolume": 20825264.65296299,
+      "final_igd_plus": 1.6437546510630145
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 2,
+      "seed": 5002,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.159830200020224,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15865458.676869616
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 16314644.298270265
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 26,
+          "hypervolume": 17909410.61264085
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 23,
+          "hypervolume": 18093395.64150722
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 19007674.673812844
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 19103022.643158127
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 32,
+          "hypervolume": 19696149.9951222
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19713643.784229115
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19731240.605406333
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19735855.698031556
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19738547.73683478
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19742257.37881078
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19737584.052205212
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19741297.601898067
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19742166.220593605
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19751951.88474583
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19754149.979571793
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19750711.263577484
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19757870.62896715
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19756903.258824438
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19757633.134021625
+        }
+      ],
+      "final_hypervolume": 19757633.134021625,
+      "final_igd_plus": 4.345707748040422
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 3,
+      "seed": 5003,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 11.109481999999844,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 18155608.75621233
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 8,
+          "hypervolume": 18455886.228953205
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 18680399.98813324
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 22,
+          "hypervolume": 19421526.796641223
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 34,
+          "hypervolume": 19959252.0103399
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20111725.665700503
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21429875.260647222
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21646168.46759909
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21657792.621131692
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21678488.459185604
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21678698.85074492
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22214528.266812675
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22232523.10370095
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22238531.37446978
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22268723.93047943
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22272188.14738246
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22274547.01958768
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22304421.229876332
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22667360.235285103
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22671210.505727783
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 22702080.554135546
+        }
+      ],
+      "final_hypervolume": 22702080.554135546,
+      "final_igd_plus": 0.36362638345710807
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 4,
+      "seed": 5004,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 10.440500499971677,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 12,
+          "hypervolume": 17610105.06013698
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 19285716.52819469
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 19467922.062481448
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 24,
+          "hypervolume": 19567425.85877596
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 34,
+          "hypervolume": 19595605.603960518
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20691995.056043092
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20708210.514532797
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20723536.098428138
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20781621.140665267
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20781389.479539253
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20782639.719613384
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20792724.88376992
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20792401.089106183
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20794316.81841567
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21762472.578093942
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21783638.09449344
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21785113.286751293
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21783978.31487024
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21779049.21919653
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21853836.93804379
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21852326.81914314
+        }
+      ],
+      "final_hypervolume": 21852326.81914314,
+      "final_igd_plus": 0.6172645565360788
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 5,
+      "seed": 5005,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.641885699995328,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 16375853.702090336
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 16429098.694226
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 16649729.581298646
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 16666989.825550236
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 15,
+          "hypervolume": 16803101.831866983
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 18,
+          "hypervolume": 17051665.171971705
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 29,
+          "hypervolume": 17243525.29528362
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 33,
+          "hypervolume": 18319446.003456224
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18328622.53646601
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18330786.15678707
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18333004.357255593
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18332603.490730308
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18351765.337105058
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18352750.514884826
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18353176.82165146
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18352048.87727318
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18351275.46907036
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18386699.021033883
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18754963.607710205
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18754204.932915255
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18809131.803931907
+        }
+      ],
+      "final_hypervolume": 18809131.803931907,
+      "final_igd_plus": 7.28461300744381
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 6,
+      "seed": 5006,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.250121999997646,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 10,
+          "hypervolume": 15636578.76756052
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 16301817.549292497
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 19,
+          "hypervolume": 17347772.679682463
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 18153390.932070337
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 30,
+          "hypervolume": 18230076.101934552
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18259524.969032444
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18265344.790326934
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18557840.459114745
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19560833.14555313
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19569043.305609684
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19627936.460965917
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19628217.273008645
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19674834.327012766
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19803368.85025491
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19806682.994682007
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19808930.948442258
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19809383.302407134
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19808348.44396308
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19809723.831694514
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19815287.51860197
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19815278.33616504
+        }
+      ],
+      "final_hypervolume": 19815278.33616504,
+      "final_igd_plus": 4.340122890852407
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 7,
+      "seed": 5007,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.306694100028835,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 17148846.7038012
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 17262862.04232752
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 18421697.064812683
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 27,
+          "hypervolume": 18483933.367196776
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 31,
+          "hypervolume": 18720606.267407615
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19542720.25779703
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19590101.309289895
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20004445.70854702
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20447494.212657534
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20584641.298654087
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21280558.906800814
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21424845.86020498
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21429323.069981016
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21743632.60059902
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21746207.742240865
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21749362.559316956
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21749024.09666587
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21755975.29292052
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21746498.325153388
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21754409.037444375
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21760056.167181067
+        }
+      ],
+      "final_hypervolume": 21760056.167181067,
+      "final_igd_plus": 0.7220276255257067
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 8,
+      "seed": 5008,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.712135599984322,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 16374152.55498472
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 9,
+          "hypervolume": 16756190.067141362
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 14,
+          "hypervolume": 17431155.911716405
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 18430900.287841152
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 35,
+          "hypervolume": 18450460.131801516
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 18677336.275316887
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20376914.667610075
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20388698.633262783
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20398642.44766281
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20403766.64443014
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20411536.06964528
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20412645.07047699
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21133390.761791088
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21390786.326048855
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21392842.570715144
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21391726.58958083
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21398197.417817734
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21405738.739133403
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21407553.208220355
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21416551.62338025
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21414564.519224398
+        }
+      ],
+      "final_hypervolume": 21414564.519224398,
+      "final_igd_plus": 1.0289822516009537
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 9,
+      "seed": 5009,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.81232089997502,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 7,
+          "hypervolume": 18227981.224552058
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 18374256.12716627
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 21,
+          "hypervolume": 18689803.53177894
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 36,
+          "hypervolume": 18769359.453767627
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 22,
+          "hypervolume": 18926293.76361376
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 36,
+          "hypervolume": 19031267.088536415
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19786363.82059189
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19893110.83995665
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20081360.710274592
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20331325.772838503
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21214331.60868999
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21222582.718053713
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21219795.729829352
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21220526.606016707
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21216102.8417972
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21217584.297195047
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21222428.444153063
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21218679.71921643
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21349606.419086657
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21351589.380352125
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21355504.89676167
+        }
+      ],
+      "final_hypervolume": 21355504.89676167,
+      "final_igd_plus": 1.077177645015648
+    },
+    {
+      "variant": "without_synchronization",
+      "run": 10,
+      "seed": 5010,
+      "evaluation_count": 840,
+      "feasible_rate": 1.0,
+      "elapsed_seconds": 12.542756800015923,
+      "front_size": 40,
+      "history": [
+        {
+          "generation": 0,
+          "evaluations": 40,
+          "feasible_count": 40,
+          "front_size": 6,
+          "hypervolume": 17939860.209792774
+        },
+        {
+          "generation": 1,
+          "evaluations": 80,
+          "feasible_count": 40,
+          "front_size": 11,
+          "hypervolume": 18011168.532771036
+        },
+        {
+          "generation": 2,
+          "evaluations": 120,
+          "feasible_count": 40,
+          "front_size": 13,
+          "hypervolume": 18279145.900365118
+        },
+        {
+          "generation": 3,
+          "evaluations": 160,
+          "feasible_count": 40,
+          "front_size": 17,
+          "hypervolume": 18368382.112838887
+        },
+        {
+          "generation": 4,
+          "evaluations": 200,
+          "feasible_count": 40,
+          "front_size": 20,
+          "hypervolume": 18791863.882482097
+        },
+        {
+          "generation": 5,
+          "evaluations": 240,
+          "feasible_count": 40,
+          "front_size": 31,
+          "hypervolume": 18990398.867176354
+        },
+        {
+          "generation": 6,
+          "evaluations": 280,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19025362.62929842
+        },
+        {
+          "generation": 7,
+          "evaluations": 320,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19222295.0777487
+        },
+        {
+          "generation": 8,
+          "evaluations": 360,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19229563.312056564
+        },
+        {
+          "generation": 9,
+          "evaluations": 400,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19301556.271943178
+        },
+        {
+          "generation": 10,
+          "evaluations": 440,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19338890.94706011
+        },
+        {
+          "generation": 11,
+          "evaluations": 480,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19335471.76035957
+        },
+        {
+          "generation": 12,
+          "evaluations": 520,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19848786.651378505
+        },
+        {
+          "generation": 13,
+          "evaluations": 560,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 19852111.317901615
+        },
+        {
+          "generation": 14,
+          "evaluations": 600,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20943315.57164748
+        },
+        {
+          "generation": 15,
+          "evaluations": 640,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20985817.781164955
+        },
+        {
+          "generation": 16,
+          "evaluations": 680,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 20983724.239460632
+        },
+        {
+          "generation": 17,
+          "evaluations": 720,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21024358.408950265
+        },
+        {
+          "generation": 18,
+          "evaluations": 760,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21136791.096068926
+        },
+        {
+          "generation": 19,
+          "evaluations": 800,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21224964.28891117
+        },
+        {
+          "generation": 20,
+          "evaluations": 840,
+          "feasible_count": 40,
+          "front_size": 40,
+          "hypervolume": 21224959.243737794
+        }
+      ],
+      "final_hypervolume": 21224959.243737794,
+      "final_igd_plus": 1.3362916312996345
+    }
+  ]
+}

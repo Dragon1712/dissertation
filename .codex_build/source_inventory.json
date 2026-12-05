@@ -1,0 +1,928 @@
+[
+  {
+    "slideIndex": 0,
+    "id": "sl/y90nupkv",
+    "title": "面向边缘网络的大模型KV缓存优化方法研究",
+    "layout": {
+      "id": "ly/ux4ruhcv",
+      "name": "标题幻灯片"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/4zytgnix",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 148,
+          "top": 144,
+          "width": 984,
+          "height": 64
+        },
+        "text": "面向边缘网络的大模型KV缓存优化方法研究",
+        "style": {
+          "fontSize": 48,
+          "typeface": "黑体",
+          "color": "#102A78",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/507a9szi",
+        "name": "Rectangle 3",
+        "placeholder": "body",
+        "position": {
+          "left": 448,
+          "top": 312,
+          "width": 440,
+          "height": 304
+        },
+        "text": "专  业：人工智能\n学  号：1120241544\n学  生：高自强\n导  师：李辉   ",
+        "style": {
+          "fontSize": 32,
+          "typeface": "黑体",
+          "color": "#FC0128",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 1,
+    "id": "sl/hwbqtkby",
+    "title": "目   录",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/rexojml4",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 264,
+          "top": 8,
+          "width": 856,
+          "height": 88
+        },
+        "text": "目   录",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/r65knqtk",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 707.59,
+          "top": 205.22,
+          "width": 320.17,
+          "height": 42
+        },
+        "text": "选题背景与意义",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q5wjelsz",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 684.09,
+          "top": 339.73,
+          "width": 388.5,
+          "height": 42.01
+        },
+        "text": "存在的问题和研究内容",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ove9o7yd",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 739.79,
+          "top": 275.59,
+          "width": 255.78,
+          "height": 42
+        },
+        "text": "国内外研究现状",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/mtwrmxg7",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 707.59,
+          "top": 406.07,
+          "width": 320.33,
+          "height": 42
+        },
+        "text": "研究方案",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/nu58f2hs",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 707.59,
+          "top": 469.38,
+          "width": 320.17,
+          "height": 42
+        },
+        "text": "实验设计",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/tw7ud0va",
+        "name": "KSO_GT1.1",
+        "placeholder": null,
+        "position": {
+          "left": 707.59,
+          "top": 540.16,
+          "width": 320.17,
+          "height": 42
+        },
+        "text": "研究计划",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "微软雅黑",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": "我将从以下几个部分对本研究进行介绍。 "
+  },
+  {
+    "slideIndex": 2,
+    "id": "sl/ofy9wn61",
+    "title": "选题背景与意义",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/1wbq9k3u",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 496,
+          "top": 2.97,
+          "width": 352,
+          "height": 88
+        },
+        "text": "选题背景与意义",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/m1c3mlsn",
+        "name": "文本框 10",
+        "placeholder": null,
+        "position": {
+          "left": 40,
+          "top": 186.66,
+          "width": 576.13,
+          "height": 268.19
+        },
+        "text": "近年来，随着大语言模型参数量的持续扩展，其推理阶段的计算和内存开销成为应用效率的瓶颈。为降低推理延迟并提升速度，学界和业界普遍采用KV缓存加速方法，即缓存注意力机制中的Key和Value矩阵以避免重复计算。然而，在处理长文本和多轮对话时，KV缓存占用60%至80%的显存，成为限制LLM在边缘设备和资源受限环境中部署的关键瓶颈。",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/d0jax03i",
+        "name": "文本框 2",
+        "placeholder": null,
+        "position": {
+          "left": 637.87,
+          "top": 407.1,
+          "width": 616,
+          "height": 38.78
+        },
+        "text": "在LLaMA-13B上处理包含4096个token数据的内存成本",
+        "style": {
+          "fontSize": 24,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/obq90bml",
+        "name": "文本框 5",
+        "placeholder": null,
+        "position": {
+          "left": 87.47,
+          "top": 530.92,
+          "width": 1104,
+          "height": 106.63
+        },
+        "text": "因此，如何在维持推理质量的前提下优化KV缓存的管理已成为模型推理优化领域的重要课题，其不仅能缓解计算与存储资源紧张的局面，还将推动LLM在资源受限应用场景中的广泛落地，同时为其他大模型提供可扩展的技术方案。",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 3,
+    "id": "sl/jyx0ra1s",
+    "title": "国内外研究现状",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/6hgry5k3",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 212,
+          "top": 5.76,
+          "width": 856,
+          "height": 88
+        },
+        "text": "国内外研究现状",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/doj29oba",
+        "name": "文本框 5",
+        "placeholder": null,
+        "position": {
+          "left": -15.2,
+          "top": 138.18,
+          "width": 1124,
+          "height": 38.78
+        },
+        "text": "在大模型推理过程中，针对KV缓存的优化可划分为生成、压缩、检索和加载四个阶段。",
+        "style": {
+          "fontSize": 24,
+          "typeface": "华文楷体",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "tb/sred0vuh",
+        "name": "表格 1",
+        "position": {
+          "left": 36,
+          "top": 196.82,
+          "width": 1200,
+          "height": 446.93
+        },
+        "rows": 5,
+        "cols": 3,
+        "preview": "阶段 | 方法 | 特点"
+      }
+    ],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 4,
+    "id": "sl/i107q5of",
+    "title": "国内外研究现状",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/ud8bexsr",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 212,
+          "top": 5.76,
+          "width": 856,
+          "height": 88
+        },
+        "text": "国内外研究现状",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/cf2tcr61",
+        "name": "文本框 2",
+        "placeholder": null,
+        "position": {
+          "left": 14.67,
+          "top": 118.65,
+          "width": 1250.67,
+          "height": 96.94
+        },
+        "text": "在上述四个阶段中，KV缓存压缩阶段具有独特的重要性。压缩策略直接影响到后续检索与加载阶段的数据规模与效率，同时也反向约束生成阶段的可压缩性设计。起初，研究者们聚焦于验证KV缓存压缩的可行性；然后，陆续发展了查询相关和查询无关两种压缩策略；此外，近期KV缓存压缩技术也陆续应用到其它类型的大模型中。",
+        "style": {
+          "fontSize": 24,
+          "typeface": "华文楷体",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "tb/8bm5cnad",
+        "name": "表格 5",
+        "position": {
+          "left": 16,
+          "top": 229.13,
+          "width": 1234.67,
+          "height": 194.67
+        },
+        "rows": 5,
+        "cols": 3,
+        "preview": "类别 | 方法 | 特点"
+      }
+    ],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 5,
+    "id": "sl/x8f69ofe",
+    "title": "国内外研究现状",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/j2xw3u90",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 212,
+          "top": 5.76,
+          "width": 856,
+          "height": 88
+        },
+        "text": "国内外研究现状",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/yhg7epsj",
+        "name": "文本框 1",
+        "placeholder": null,
+        "position": {
+          "left": 34.67,
+          "top": 116.07,
+          "width": 1210.67,
+          "height": 96.94
+        },
+        "text": "随着边缘计算需求的增长，将推理任务部署在边缘侧已成为提升实时性、降低带宽占用和增强数据安全的关键。然而，边缘设备普遍受限于算力、显存和网络条件，因此必须研究适用于边缘网络环境的推理加速方法。现有工作主要通过模型轻量化和云边协同推理来缓解模型在边缘侧的资源开销。",
+        "style": {
+          "fontSize": 24,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "tb/3uh4nud4",
+        "name": "表格 5",
+        "position": {
+          "left": 22.67,
+          "top": 213.01,
+          "width": 1234.67,
+          "height": 233.6
+        },
+        "rows": 6,
+        "cols": 3,
+        "preview": "类别 | 方法 | 特点"
+      }
+    ],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 6,
+    "id": "sl/gnmp4jqx",
+    "title": "存在的问题和研究内容",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/98zid8vy",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 366,
+          "top": 16,
+          "width": 548,
+          "height": 88
+        },
+        "text": "存在的问题和研究内容",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/cb2tkvap",
+        "name": "内容占位符 1",
+        "placeholder": null,
+        "position": {
+          "left": 64,
+          "top": 144,
+          "width": 1128,
+          "height": 456
+        },
+        "text": "（1）当前基于KV缓存压缩的大模型推理加速方法多为查询相关压缩的方法，其在多查询或跨任务场景中表现退化，缺乏泛化性与可重用性。同时，目前的查询无关压缩方法在高压缩率场景下精度下降明显，无法在极端压缩场景下保持有效性。因此，如何构建查询无关且支持高压缩率的KV缓存压缩机制，是当前研究亟需解决的核心技术难点。本文将重点研究一种支持高压缩率、精度可控的KV缓存压缩方法。该方法旨在在不依赖特定查询或任务类型的前提下，有效降低KV缓存在生成过程中的存储负担，同时保持生成内容的语义连贯性和上下文一致性。\n（2）当前基于云边协同的边缘加速方法大多仍沿用针对模型拆分优化思路，忽视了KV缓存对推理性能的核心影响。在长文本与多轮交互场景中，预填充阶段的KV缓存占据主要显存并决定推理延迟，而当前的云边协同机制缺乏对其研究与优化。如何在云边协同框架下构建KV缓存高效管理机制，是当前亟待解决的关键科学问题。因此，本文将构建一个以KV缓存管理为核心的云边协同推理加速框架，提升大模型在边缘侧的响应速度和部署可行性。",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 7,
+    "id": "sl/fu1gfa1s",
+    "title": "研究方案",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/mlgjypwz",
+        "name": "Rectangle 2",
+        "placeholder": "title",
+        "position": {
+          "left": 212,
+          "top": 40,
+          "width": 856,
+          "height": 56
+        },
+        "text": "研究方案",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/18byd4zy",
+        "name": "文本框 1",
+        "placeholder": null,
+        "position": {
+          "left": 32,
+          "top": 126.4,
+          "width": 1136,
+          "height": 42.01
+        },
+        "text": "针对上述研究内容及拟解决的关键科学问题，本研究拟采取的研究方案总体框架如下图所示：",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 8,
+    "id": "sl/udsvah03",
+    "title": "研究方案",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/1cfmhgne",
+        "name": "标题 1",
+        "placeholder": "title",
+        "position": {
+          "left": 138.67,
+          "top": 8,
+          "width": 1002.67,
+          "height": 88
+        },
+        "text": "研究方案",
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ofq5svm5",
+        "name": "文本框 6",
+        "placeholder": null,
+        "position": {
+          "left": 48,
+          "top": 189.75,
+          "width": 488,
+          "height": 300.51
+        },
+        "text": "我们拟提出一种基于正负样本对比融合的查询无关KV缓存压缩算法。如右图所示，该方法通过引入正负样本对比任务与两阶段融合打分机制，以更精细地刻画KV对的重要性分布。本算法目标实现近80%的缓存压缩率与约2倍推理加速，同时在问答、检索与推理任务中保持精度稳定，为大模型在低资源设备上提供高效、低延迟的推理。",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 9,
+    "id": "sl/m90b6t0r",
+    "title": "方案二",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/xc3mho32",
+        "name": "标题 1",
+        "placeholder": "title",
+        "position": {
+          "left": 138.67,
+          "top": 8,
+          "width": 1002.67,
+          "height": 88
+        },
+        "text": "方案二",
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/s7yt4b21",
+        "name": "文本框 9",
+        "placeholder": null,
+        "position": {
+          "left": 48,
+          "top": 216.24,
+          "width": 424,
+          "height": 268.19
+        },
+        "text": "我们拟通过云边协同的方式部署所设计的KV缓存压缩算法。如右图所示，本框架由用户端、边缘服务器、云端服务器三层组成。本框架以KV缓存压缩算法为核心，通过高效的缓存管理与调度机制，优化大模型在边缘网络中的响应速度。",
+        "style": {
+          "fontSize": 26.67,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 10,
+    "id": "sl/jetc3ut0",
+    "title": "实验设计",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/xcryxg7y",
+        "name": "标题 1",
+        "placeholder": "title",
+        "position": {
+          "left": 138.67,
+          "top": 8,
+          "width": 1002.67,
+          "height": 88
+        },
+        "text": "实验设计",
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/wbih4b6d",
+        "name": "文本框 2",
+        "placeholder": null,
+        "position": {
+          "left": 20,
+          "top": 128,
+          "width": 1240,
+          "height": 96.94
+        },
+        "text": "本研究的数据集采用SCBench评测基准，SCBench包含12个数据集，涵盖了4种长文本能力类型：字符串检索、语义检索、全局信息处理和多任务处理。这些任务的输入长度和输出长度各不相同，且每个任务包含不同数量的会话和轮次。因此，SCBench数据集可以充分反映大模型长文本理解和推理性能，具体信息如下表所示：",
+        "style": {
+          "fontSize": 24,
+          "typeface": "Times New Roman",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 11,
+    "id": "sl/8f2psfyx",
+    "title": "实验设计",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/1gbm9s3a",
+        "name": "标题 1",
+        "placeholder": "title",
+        "position": {
+          "left": 138.67,
+          "top": 8,
+          "width": 1002.67,
+          "height": 88
+        },
+        "text": "实验设计",
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/dcbm583y",
+        "name": "文本框 5",
+        "placeholder": null,
+        "position": {
+          "left": 47.47,
+          "top": 144,
+          "width": 1208,
+          "height": 471.76
+        },
+        "text": "（1）KV缓存压缩算法的对比实验\n实验组：使用基于正负样本对比融合的KV缓存压缩算法。\n对照组：已有的查询相关和查询无关的KV缓存压缩算法。\n实验流程：在同样的硬件平台上，分别对两组算法进行性能评估。比较的指标包括压缩率、推理精度、推理速度以及显存占用。\n评估方式：利用SCBench数据集中的长文本任务进行对比测试，评估算法在多轮推理中的表现。精度将通过标准准确率、ROUGE得分等指标进行评估。\n（2）KV缓存压缩算法的消融实验\n实验组：使用完整的KV缓存压缩算法。\n消融实验组：逐一去除两阶段融合打分机制模块，以及不同的超参数设置，进行单独实验。\n实验流程：对比完整算法与每种消融方案的推理性能，分别评估压缩率、精度损失和推理速度的变化。\n评估方式：通过SCBench的多个任务子集评估算法在不同任务类型下的鲁棒性和有效性。",
+        "style": {
+          "fontSize": 29.33,
+          "typeface": "Times New Roman",
+          "color": "#FF0000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 12,
+    "id": "sl/hgzapcr6",
+    "title": "实验设计",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/q50nydsj",
+        "name": "标题 1",
+        "placeholder": "title",
+        "position": {
+          "left": 138.67,
+          "top": 8,
+          "width": 1002.67,
+          "height": 88
+        },
+        "text": "实验设计",
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/p4r6p8by",
+        "name": "文本框 4",
+        "placeholder": null,
+        "position": {
+          "left": 61.91,
+          "top": 224,
+          "width": 1116.75,
+          "height": 294.04
+        },
+        "text": "（3）云边协同加速框架的验证实验\n实验组：部署云-边服务器构建云边协同加速框架，其中云端负责KV缓存的压缩和传输，边缘服务器进行推理任务。\n对照组：传统的云端直接推理方案，不进行云边协同加速。\n实验流程：对比两种架构在同一硬件环境下的推理延迟、资源占用和系统响应速度，评估云边协同框架的优势。\n评估方式：主要通过时延、吞吐量、资源占用等指标进行综合评估，特别关注在高延迟和带宽受限的网络环境下的性能。",
+        "style": {
+          "fontSize": 29.33,
+          "typeface": "Times New Roman",
+          "color": "#FF0000",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 13,
+    "id": "sl/6lsnupw7",
+    "title": "研究计划",
+    "layout": {
+      "id": "ly/p83mt83u",
+      "name": "标题和内容"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/ehwvat8n",
+        "name": "Rectangle 2",
+        "placeholder": null,
+        "position": {
+          "left": 212,
+          "top": 37.32,
+          "width": 856,
+          "height": 54.93
+        },
+        "text": "研究计划",
+        "style": {
+          "fontSize": 42.67,
+          "typeface": "黑体",
+          "color": "#004A67",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "tb/43mpobqt",
+        "name": "表格 14",
+        "position": {
+          "left": 16,
+          "top": 120,
+          "width": 1242.67,
+          "height": 549.15
+        },
+        "rows": 10,
+        "cols": 3,
+        "preview": "时间 | 研究安排 | 预期目标和预期效果"
+      }
+    ],
+    "charts": [],
+    "notes": ""
+  },
+  {
+    "slideIndex": 14,
+    "id": "sl/vaxsvy10",
+    "title": "THANKS!",
+    "layout": {
+      "id": "ly/3m907qdc",
+      "name": "1_标题幻灯片"
+    },
+    "backgroundColor": "rgba(255,255,255,1)",
+    "text": [
+      {
+        "id": "sh/na5476l8",
+        "name": "TextBox 8",
+        "placeholder": null,
+        "position": {
+          "left": 238.31,
+          "top": 224,
+          "width": 537.45,
+          "height": 148.07
+        },
+        "text": "THANKS!",
+        "style": {
+          "fontSize": 88,
+          "typeface": "Verdana",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      }
+    ],
+    "tables": [],
+    "charts": [],
+    "notes": ""
+  }
+]

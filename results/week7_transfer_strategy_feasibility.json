@@ -1,0 +1,2864 @@
+{
+  "experiment": "week7_transfer_strategy_validation_and_data_feasibility",
+  "data_type": "controlled_synthetic_weather_ensemble",
+  "strategies": [
+    "cold_start",
+    "random_migration",
+    "direct_inheritance",
+    "global_distance_transfer",
+    "decision_distance_transfer"
+  ],
+  "target_count": 20,
+  "source_count_per_target": 4,
+  "population_size": 24,
+  "generations": 10,
+  "same_evaluation_budget": true,
+  "evaluation_count_per_run": 264,
+  "reference_point": [
+    1000.0,
+    100.0,
+    1200.0
+  ],
+  "summary": {
+    "cold_start": {
+      "hypervolume": {
+        "mean": 9997672.219289156,
+        "median": 5684263.56870403,
+        "std": 7395575.162649985,
+        "min": 2359149.0936819194,
+        "max": 21631937.165218435,
+        "ci95_low": 6756418.495195847,
+        "ci95_high": 13238925.943382464
+      },
+      "igd_plus": {
+        "mean": 4.502163839138832,
+        "median": 0.9816788271337562,
+        "std": 9.99605185263573,
+        "min": 0.33734667314417377,
+        "max": 45.11710500023039,
+        "ci95_low": 0.12120095511401541,
+        "ci95_high": 8.883126723163649
+      },
+      "hypervolume_gain": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "igd_plus_improvement": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "negative_migration_rate": 0.0,
+      "recovery_evaluations": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "feasible_rate": {
+        "mean": 0.35,
+        "median": 0.0,
+        "std": 0.4893604849295929,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.1355283112782531,
+        "ci95_high": 0.5644716887217469
+      },
+      "evaluation_count": {
+        "mean": 264.0,
+        "median": 264.0,
+        "std": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "ci95_low": 264.0,
+        "ci95_high": 264.0
+      }
+    },
+    "random_migration": {
+      "hypervolume": {
+        "mean": 9165743.910628464,
+        "median": 3798983.6864273176,
+        "std": 8026300.859574091,
+        "min": 3023769.2314585824,
+        "max": 22268270.035215333,
+        "ci95_low": 5648062.461973423,
+        "ci95_high": 12683425.359283505
+      },
+      "igd_plus": {
+        "mean": 14.538436292493577,
+        "median": 9.176140591168817,
+        "std": 14.196921535271867,
+        "min": 0.2957643052235702,
+        "max": 44.16343564429152,
+        "ci95_low": 8.316361094170258,
+        "ci95_high": 20.760511490816896
+      },
+      "hypervolume_gain": {
+        "mean": -831928.3086606895,
+        "median": -993768.1564045365,
+        "std": 1924730.8383334917,
+        "min": -4112560.9696711637,
+        "max": 4677258.238737412,
+        "ci95_low": -1675478.7912698432,
+        "ci95_high": 11622.173948464217
+      },
+      "igd_plus_improvement": {
+        "mean": -10.036272453354746,
+        "median": -8.74903624904038,
+        "std": 19.271775268619148,
+        "min": -39.86788474186304,
+        "max": 44.510219431688654,
+        "ci95_low": -18.482500364710155,
+        "ci95_high": -1.5900445419993368
+      },
+      "negative_migration_rate": 0.75,
+      "recovery_evaluations": {
+        "mean": 48.0,
+        "median": 24.0,
+        "std": 48.0,
+        "min": 24.0,
+        "max": 120.0,
+        "ci95_low": 0.9600000000000009,
+        "ci95_high": 95.03999999999999
+      },
+      "feasible_rate": {
+        "mean": 0.35,
+        "median": 0.0,
+        "std": 0.4893604849295929,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.1355283112782531,
+        "ci95_high": 0.5644716887217469
+      },
+      "evaluation_count": {
+        "mean": 264.0,
+        "median": 264.0,
+        "std": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "ci95_low": 264.0,
+        "ci95_high": 264.0
+      }
+    },
+    "direct_inheritance": {
+      "hypervolume": {
+        "mean": 9440612.773761343,
+        "median": 4088531.3828464663,
+        "std": 8143829.652440929,
+        "min": 2792499.5967211886,
+        "max": 21828189.16487428,
+        "ci95_low": 5871422.060554208,
+        "ci95_high": 13009803.486968478
+      },
+      "igd_plus": {
+        "mean": 11.301029672623292,
+        "median": 6.7857786101071085,
+        "std": 11.99160189577235,
+        "min": 0.2689188389951552,
+        "max": 31.68389322724243,
+        "ci95_low": 6.045478421003077,
+        "ci95_high": 16.556580924243505
+      },
+      "hypervolume_gain": {
+        "mean": -557059.4455278103,
+        "median": -1146855.1908530488,
+        "std": 2012097.9641274707,
+        "min": -3356215.825213489,
+        "max": 3783530.5699799396,
+        "ci95_low": -1438900.2592626899,
+        "ci95_high": 324781.36820706935
+      },
+      "igd_plus_improvement": {
+        "mean": -6.79886583348446,
+        "median": -6.362363081428544,
+        "std": 17.719043713470082,
+        "min": -31.034735592569305,
+        "max": 44.510219431688654,
+        "ci95_low": -14.564579136447904,
+        "ci95_high": 0.9668474694789833
+      },
+      "negative_migration_rate": 0.65,
+      "recovery_evaluations": {
+        "mean": 24.0,
+        "median": 24.0,
+        "std": 0.0,
+        "min": 24.0,
+        "max": 24.0,
+        "ci95_low": 24.0,
+        "ci95_high": 24.0
+      },
+      "feasible_rate": {
+        "mean": 0.35,
+        "median": 0.0,
+        "std": 0.4893604849295929,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.1355283112782531,
+        "ci95_high": 0.5644716887217469
+      },
+      "evaluation_count": {
+        "mean": 264.0,
+        "median": 264.0,
+        "std": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "ci95_low": 264.0,
+        "ci95_high": 264.0
+      }
+    },
+    "global_distance_transfer": {
+      "hypervolume": {
+        "mean": 9048149.89726891,
+        "median": 3991304.2619622927,
+        "std": 7710063.241161411,
+        "min": 2510985.31887635,
+        "max": 20480426.419282287,
+        "ci95_low": 5669065.695729294,
+        "ci95_high": 12427234.098808527
+      },
+      "igd_plus": {
+        "mean": 13.329455166082678,
+        "median": 9.188364413869532,
+        "std": 12.849193962426044,
+        "min": 0.30682989549567896,
+        "max": 45.326943362273305,
+        "ci95_low": 7.698047619494034,
+        "ci95_high": 18.96086271267132
+      },
+      "hypervolume_gain": {
+        "mean": -949522.322020242,
+        "median": -1001218.1683347079,
+        "std": 1425659.7663632138,
+        "min": -3313563.0921466574,
+        "max": 2889414.622804366,
+        "ci95_low": -1574345.2634936664,
+        "ci95_high": -324699.3805468177
+      },
+      "igd_plus_improvement": {
+        "mean": -8.827291326943847,
+        "median": -7.117711825045684,
+        "std": 12.596638112071512,
+        "min": -44.31843422809453,
+        "max": 9.056217921297934,
+        "ci95_low": -14.348011391828923,
+        "ci95_high": -3.30657126205877
+      },
+      "negative_migration_rate": 0.75,
+      "recovery_evaluations": {
+        "mean": 32.0,
+        "median": 24.0,
+        "std": 13.856406460551018,
+        "min": 24.0,
+        "max": 48.0,
+        "ci95_low": 16.32,
+        "ci95_high": 47.68
+      },
+      "feasible_rate": {
+        "mean": 0.35,
+        "median": 0.0,
+        "std": 0.4893604849295929,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.1355283112782531,
+        "ci95_high": 0.5644716887217469
+      },
+      "evaluation_count": {
+        "mean": 264.0,
+        "median": 264.0,
+        "std": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "ci95_low": 264.0,
+        "ci95_high": 264.0
+      }
+    },
+    "decision_distance_transfer": {
+      "hypervolume": {
+        "mean": 9230482.992957873,
+        "median": 4001909.04541336,
+        "std": 7967143.001818523,
+        "min": 2510985.31887635,
+        "max": 21493263.942337237,
+        "ci95_low": 5738728.618606396,
+        "ci95_high": 12722237.36730935
+      },
+      "igd_plus": {
+        "mean": 11.902370950006386,
+        "median": 9.160139935485894,
+        "std": 12.056309430616555,
+        "min": 0.2951336901862035,
+        "max": 39.91199469370088,
+        "ci95_low": 6.618460370858828,
+        "ci95_high": 17.186281529153945
+      },
+      "hypervolume_gain": {
+        "mean": -767189.22633128,
+        "median": -1257614.0901885857,
+        "std": 1769275.640885837,
+        "min": -3423824.089414981,
+        "max": 3448605.347442895,
+        "ci95_low": -1542608.4647065066,
+        "ci95_high": 8230.012043946539
+      },
+      "igd_plus_improvement": {
+        "mean": -7.400207110867558,
+        "median": -7.60594735106284,
+        "std": 12.092205385690086,
+        "min": -30.052657962366467,
+        "max": 9.533495322596966,
+        "ci95_low": -12.699849785964808,
+        "ci95_high": -2.1005644357703073
+      },
+      "negative_migration_rate": 0.7,
+      "recovery_evaluations": {
+        "mean": 56.0,
+        "median": 24.0,
+        "std": 55.42562584220407,
+        "min": 24.0,
+        "max": 120.0,
+        "ci95_low": -6.719999999999999,
+        "ci95_high": 118.72
+      },
+      "feasible_rate": {
+        "mean": 0.35,
+        "median": 0.0,
+        "std": 0.4893604849295929,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.1355283112782531,
+        "ci95_high": 0.5644716887217469
+      },
+      "evaluation_count": {
+        "mean": 264.0,
+        "median": 264.0,
+        "std": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "ci95_low": 264.0,
+        "ci95_high": 264.0
+      }
+    }
+  },
+  "constraint_pressure_summary": {
+    "normal": {
+      "feasible_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "negative_migration_rate": 0.4,
+      "hypervolume_gain": {
+        "mean": 39252.11381777972,
+        "median": 0.0,
+        "std": 2076078.608056915,
+        "min": -4112560.9696711637,
+        "max": 4677258.238737412,
+        "ci95_low": -648553.7003322822,
+        "ci95_high": 727057.9279678416
+      }
+    },
+    "tight": {
+      "feasible_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "negative_migration_rate": 0.5428571428571428,
+      "hypervolume_gain": {
+        "mean": -687891.3391000677,
+        "median": -448186.7972920984,
+        "std": 1327149.559255442,
+        "min": -3423824.089414981,
+        "max": 1840096.9859942505,
+        "ci95_low": -1127576.6089930662,
+        "ci95_high": -248206.0692070693
+      }
+    },
+    "extreme": {
+      "feasible_rate": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "negative_migration_rate": 0.8,
+      "hypervolume_gain": {
+        "mean": -1313720.4388640113,
+        "median": -1328557.3929988416,
+        "std": 839439.7176773306,
+        "min": -2598071.2085016146,
+        "max": 0.0,
+        "ci95_low": -1614110.0839686042,
+        "ci95_high": -1013330.7937594184
+      }
+    }
+  },
+  "paired_comparisons_vs_cold_start": [
+    {
+      "strategy": "random_migration",
+      "hypervolume_better_count": 5,
+      "hypervolume_mean_difference": -831928.3086606895,
+      "hypervolume_sign_test_p_value": 0.04138946533203125,
+      "igd_plus_better_count": 5,
+      "igd_plus_mean_improvement": -10.036272453354746,
+      "igd_plus_sign_test_p_value": 0.04138946533203125
+    },
+    {
+      "strategy": "direct_inheritance",
+      "hypervolume_better_count": 7,
+      "hypervolume_mean_difference": -557059.4455278103,
+      "hypervolume_sign_test_p_value": 0.26317596435546875,
+      "igd_plus_better_count": 7,
+      "igd_plus_mean_improvement": -6.79886583348446,
+      "igd_plus_sign_test_p_value": 0.26317596435546875
+    },
+    {
+      "strategy": "global_distance_transfer",
+      "hypervolume_better_count": 5,
+      "hypervolume_mean_difference": -949522.322020242,
+      "hypervolume_sign_test_p_value": 0.04138946533203125,
+      "igd_plus_better_count": 5,
+      "igd_plus_mean_improvement": -8.827291326943847,
+      "igd_plus_sign_test_p_value": 0.04138946533203125
+    },
+    {
+      "strategy": "decision_distance_transfer",
+      "hypervolume_better_count": 6,
+      "hypervolume_mean_difference": -767189.22633128,
+      "hypervolume_sign_test_p_value": 0.11531829833984375,
+      "igd_plus_better_count": 6,
+      "igd_plus_mean_improvement": -7.400207110867558,
+      "igd_plus_sign_test_p_value": 0.11531829833984375
+    }
+  ],
+  "data_feasibility": {
+    "all_passed": true,
+    "by_target": [
+      {
+        "target_index": 1,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 2,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 3,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 4,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 5,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 6,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 7,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 8,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 9,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 10,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 11,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 12,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 13,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 14,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 15,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 16,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 17,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 18,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 19,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "target_index": 20,
+        "target": {
+          "feasible": true,
+          "missing_fraction": 0.0,
+          "non_finite_count": 0,
+          "negative_value_count": 0,
+          "issues": []
+        },
+        "sources": [
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          },
+          {
+            "feasible": true,
+            "missing_fraction": 0.0,
+            "non_finite_count": 0,
+            "negative_value_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "target_index": 1,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 17591011.79647792,
+      "igd_plus": 10.895072833947397,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 1,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 2,
+      "source_global_distance": 0.07086523824114646,
+      "source_decision_distance": 0.01918518939124447,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 22268270.035215333,
+      "igd_plus": 0.2957643052235702,
+      "hypervolume_gain": 4677258.238737412,
+      "igd_plus_improvement": 10.599308528723826,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 1,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06650273549312935,
+      "source_decision_distance": 0.01051711845103104,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20641936.364363268,
+      "igd_plus": 1.3615775113504307,
+      "hypervolume_gain": 3050924.5678853467,
+      "igd_plus_improvement": 9.533495322596966,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 1,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.045509691031874334,
+      "source_decision_distance": 0.015208425158283108,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20480426.419282287,
+      "igd_plus": 1.8388549126494635,
+      "hypervolume_gain": 2889414.622804366,
+      "igd_plus_improvement": 9.056217921297934,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 1,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06650273549312935,
+      "source_decision_distance": 0.01051711845103104,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20641936.364363268,
+      "igd_plus": 1.3615775113504307,
+      "hypervolume_gain": 3050924.5678853467,
+      "igd_plus_improvement": 9.533495322596966,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 2,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 5943839.315700891,
+      "igd_plus": 0.954848520088737,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 2,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06414523530110666,
+      "source_decision_distance": 0.009780654438145672,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3560268.0362147493,
+      "igd_plus": 31.007506482455206,
+      "hypervolume_gain": -2383571.279486142,
+      "igd_plus_improvement": -30.052657962366467,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 2,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06414523530110666,
+      "source_decision_distance": 0.009780654438145672,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3560268.0362147493,
+      "igd_plus": 31.007506482455206,
+      "hypervolume_gain": -2383571.279486142,
+      "igd_plus_improvement": -30.052657962366467,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 2,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.0444560007443979,
+      "source_decision_distance": 0.016617544416771737,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4979246.93133724,
+      "igd_plus": 7.768381643439888,
+      "hypervolume_gain": -964592.3843636513,
+      "igd_plus_improvement": -6.813533123351151,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 2,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06414523530110666,
+      "source_decision_distance": 0.009780654438145672,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3560268.0362147493,
+      "igd_plus": 31.007506482455206,
+      "hypervolume_gain": -2383571.279486142,
+      "igd_plus_improvement": -30.052657962366467,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 3,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 5789304.841736209,
+      "igd_plus": 1.0085091341787753,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 3,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 3,
+      "source_global_distance": 0.05320698435629485,
+      "source_decision_distance": 0.026489369771584767,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3352982.5104620033,
+      "igd_plus": 39.19925445297078,
+      "hypervolume_gain": -2436322.3312742054,
+      "igd_plus_improvement": -38.190745318792004,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 3,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06638571180614351,
+      "source_decision_distance": 0.01053176222203256,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4460747.448737367,
+      "igd_plus": 10.70193445470548,
+      "hypervolume_gain": -1328557.3929988416,
+      "igd_plus_improvement": -9.693425320526705,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 3,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04637111152155557,
+      "source_decision_distance": 0.019136446858327518,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3191233.633234594,
+      "igd_plus": 45.326943362273305,
+      "hypervolume_gain": -2598071.2085016146,
+      "igd_plus_improvement": -44.31843422809453,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 3,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06638571180614351,
+      "source_decision_distance": 0.01053176222203256,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4460747.448737367,
+      "igd_plus": 10.70193445470548,
+      "hypervolume_gain": -1328557.3929988416,
+      "igd_plus_improvement": -9.693425320526705,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 4,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21631937.165218435,
+      "igd_plus": 0.5094843842129553,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 4,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 3,
+      "source_global_distance": 0.05354846380157193,
+      "source_decision_distance": 0.030072086186054992,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21664765.936609462,
+      "igd_plus": 0.46613746782621657,
+      "hypervolume_gain": 32828.771391026676,
+      "igd_plus_improvement": 0.04334691638673871,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 4,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06259558749343845,
+      "source_decision_distance": 0.01129030799231868,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18753737.554496672,
+      "igd_plus": 9.181769861610046,
+      "hypervolume_gain": -2878199.610721763,
+      "igd_plus_improvement": -8.672285477397091,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 4,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04459984149915431,
+      "source_decision_distance": 0.02006276529479569,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18318374.073071778,
+      "igd_plus": 11.18911983787007,
+      "hypervolume_gain": -3313563.0921466574,
+      "igd_plus_improvement": -10.679635453657115,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 4,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06259558749343845,
+      "source_decision_distance": 0.01129030799231868,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18753737.554496672,
+      "igd_plus": 9.181769861610046,
+      "hypervolume_gain": -2878199.610721763,
+      "igd_plus_improvement": -8.672285477397091,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 5,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3621369.6155041824,
+      "igd_plus": 6.659446576764603,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 5,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.044444428612251494,
+      "source_decision_distance": 0.0216915779947874,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3083442.437696379,
+      "igd_plus": 21.22545009302457,
+      "hypervolume_gain": -537927.1778078033,
+      "igd_plus_improvement": -14.566003516259967,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 5,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06120929246572374,
+      "source_decision_distance": 0.011676607770327025,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3977816.6860167626,
+      "igd_plus": 0.2951336901862035,
+      "hypervolume_gain": 356447.0705125802,
+      "igd_plus_improvement": 6.3643128865784,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 5,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.044444428612251494,
+      "source_decision_distance": 0.0216915779947874,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3083442.437696379,
+      "igd_plus": 21.22545009302457,
+      "hypervolume_gain": -537927.1778078033,
+      "igd_plus_improvement": -14.566003516259967,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 5,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06120929246572374,
+      "source_decision_distance": 0.011676607770327025,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3977816.6860167626,
+      "igd_plus": 0.2951336901862035,
+      "hypervolume_gain": 356447.0705125802,
+      "igd_plus_improvement": 6.3643128865784,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 6,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4889266.947541161,
+      "igd_plus": 0.6522438356219681,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 6,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.044042622959591916,
+      "source_decision_distance": 0.023061201286155353,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3641360.253740006,
+      "igd_plus": 10.537225703214148,
+      "hypervolume_gain": -1247906.6938011553,
+      "igd_plus_improvement": -9.88498186759218,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 6,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05927187227826335,
+      "source_decision_distance": 0.01243105994173104,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3603494.2201355468,
+      "igd_plus": 11.558460603774645,
+      "hypervolume_gain": -1285772.7274056147,
+      "igd_plus_improvement": -10.906216768152676,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 6,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.044042622959591916,
+      "source_decision_distance": 0.023061201286155353,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3641360.253740006,
+      "igd_plus": 10.537225703214148,
+      "hypervolume_gain": -1247906.6938011553,
+      "igd_plus_improvement": -9.88498186759218,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 6,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05927187227826335,
+      "source_decision_distance": 0.01243105994173104,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3603494.2201355468,
+      "igd_plus": 11.558460603774645,
+      "hypervolume_gain": -1285772.7274056147,
+      "igd_plus_improvement": -10.906216768152676,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 7,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20049015.11716073,
+      "igd_plus": 0.4559499311129019,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 7,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06177387785284512,
+      "source_decision_distance": 0.014287328581778716,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19099322.75665742,
+      "igd_plus": 1.4748866304678607,
+      "hypervolume_gain": -949692.3605033085,
+      "igd_plus_improvement": -1.018936699354959,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 7,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06177387785284512,
+      "source_decision_distance": 0.014287328581778716,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19099322.75665742,
+      "igd_plus": 1.4748866304678607,
+      "hypervolume_gain": -949692.3605033085,
+      "igd_plus_improvement": -1.018936699354959,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 7,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04662286387306075,
+      "source_decision_distance": 0.025889959201543276,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20302136.46088078,
+      "igd_plus": 0.30682989549567896,
+      "hypervolume_gain": 253121.34372004867,
+      "igd_plus_improvement": 0.14912003561722292,
+      "negative_migration": false,
+      "recovery_evaluations": 48
+    },
+    {
+      "target_index": 7,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.06302913834659012,
+      "source_decision_distance": 0.013298619628900369,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18512227.034321956,
+      "igd_plus": 2.5834879686176166,
+      "hypervolume_gain": -1536788.0828387737,
+      "igd_plus_improvement": -2.127538037504715,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 8,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 6703625.535791965,
+      "igd_plus": 1.7554434549245939,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 8,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 2,
+      "source_global_distance": 0.06352588669477768,
+      "source_decision_distance": 0.01284974346305374,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3279801.446376984,
+      "igd_plus": 21.772179818399888,
+      "hypervolume_gain": -3423824.089414981,
+      "igd_plus_improvement": -20.016736363475292,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 8,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.06379550106985966,
+      "source_decision_distance": 0.01607826052361105,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3347409.710578476,
+      "igd_plus": 20.44491323378944,
+      "hypervolume_gain": -3356215.825213489,
+      "igd_plus_improvement": -18.689469778864844,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 8,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04906055176981243,
+      "source_decision_distance": 0.028955927758105404,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3568571.4711983553,
+      "igd_plus": 17.638754674497015,
+      "hypervolume_gain": -3135054.06459361,
+      "igd_plus_improvement": -15.883311219572422,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 8,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.06352588669477768,
+      "source_decision_distance": 0.01284974346305374,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3279801.446376984,
+      "igd_plus": 21.772179818399888,
+      "hypervolume_gain": -3423824.089414981,
+      "igd_plus_improvement": -20.016736363475292,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 9,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4994451.071420393,
+      "igd_plus": 0.7657360978572889,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 9,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05600261457667573,
+      "source_decision_distance": 0.03470609219556731,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3956607.1191146285,
+      "igd_plus": 7.347535023293429,
+      "hypervolume_gain": -1037843.9523057644,
+      "igd_plus_improvement": -6.58179892543614,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 9,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.0717600877605369,
+      "source_decision_distance": 0.019620907920801674,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3112179.3820682405,
+      "igd_plus": 26.392102612007918,
+      "hypervolume_gain": -1882271.6893521524,
+      "igd_plus_improvement": -25.62636651415063,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 9,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05600261457667573,
+      "source_decision_distance": 0.03470609219556731,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3956607.1191146285,
+      "igd_plus": 7.347535023293429,
+      "hypervolume_gain": -1037843.9523057644,
+      "igd_plus_improvement": -6.58179892543614,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 9,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.06688143342357798,
+      "source_decision_distance": 0.0130553469450852,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3111989.8048162553,
+      "igd_plus": 26.398130798415256,
+      "hypervolume_gain": -1882461.2666041376,
+      "igd_plus_improvement": -25.632394700557967,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 10,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18044658.594894342,
+      "igd_plus": 8.115201916199428,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 10,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04611697591498957,
+      "source_decision_distance": 0.029758577004536102,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18649067.755227376,
+      "igd_plus": 5.571695204077194,
+      "hypervolume_gain": 604409.1603330337,
+      "igd_plus_improvement": 2.543506712122234,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 10,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.055783140735562516,
+      "source_decision_distance": 0.017070376507407947,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21828189.16487428,
+      "igd_plus": 0.2922549112387513,
+      "hypervolume_gain": 3783530.5699799396,
+      "igd_plus_improvement": 7.822947004960677,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 10,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.04611697591498957,
+      "source_decision_distance": 0.029758577004536102,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18649067.755227376,
+      "igd_plus": 5.571695204077194,
+      "hypervolume_gain": 604409.1603330337,
+      "igd_plus_improvement": 2.543506712122234,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 10,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05624121429117749,
+      "source_decision_distance": 0.010460158394705677,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21493263.942337237,
+      "igd_plus": 0.3560949801786941,
+      "hypervolume_gain": 3448605.347442895,
+      "igd_plus_improvement": 7.759106936020734,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 11,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3734021.076017806,
+      "igd_plus": 0.33734667314417377,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 11,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05875342974647748,
+      "source_decision_distance": 0.03950118721923812,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3023769.2314585824,
+      "igd_plus": 9.238218818377323,
+      "hypervolume_gain": -710251.8445592234,
+      "igd_plus_improvement": -8.90087214523315,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 11,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.07142511427166437,
+      "source_decision_distance": 0.023660652091461603,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3255881.16279627,
+      "igd_plus": 4.3897873586041705,
+      "hypervolume_gain": -478139.91322153574,
+      "igd_plus_improvement": -4.052440685459997,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 11,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05875342974647748,
+      "source_decision_distance": 0.03950118721923812,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3023769.2314585824,
+      "igd_plus": 9.238218818377323,
+      "hypervolume_gain": -710251.8445592234,
+      "igd_plus_improvement": -8.90087214523315,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 11,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.06369937158954297,
+      "source_decision_distance": 0.011250585033357179,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3060022.5636516646,
+      "igd_plus": 8.127350848529636,
+      "hypervolume_gain": -673998.5123661412,
+      "igd_plus_improvement": -7.790004175385462,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 12,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 5093549.4894933235,
+      "igd_plus": 0.7442389317399751,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 12,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 3,
+      "source_global_distance": 0.0630452260704607,
+      "source_decision_distance": 0.03943113443432503,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3337582.363137226,
+      "igd_plus": 25.983499183922607,
+      "hypervolume_gain": -1755967.1263560974,
+      "igd_plus_improvement": -25.239260252182632,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 12,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.0563273451405138,
+      "source_decision_distance": 0.020562393810437393,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3346551.1067888653,
+      "igd_plus": 25.600287176516623,
+      "hypervolume_gain": -1746998.3827044582,
+      "igd_plus_improvement": -24.856048244776648,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 12,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.0493131490389806,
+      "source_decision_distance": 0.034245621118933554,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3452043.8270890703,
+      "igd_plus": 21.96235307229794,
+      "hypervolume_gain": -1641505.6624042531,
+      "igd_plus_improvement": -21.218114140557965,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 12,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.054820558047973256,
+      "source_decision_distance": 0.009390037850354653,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3864094.036521767,
+      "igd_plus": 12.843004255983994,
+      "hypervolume_gain": -1229455.4529715567,
+      "igd_plus_improvement": -12.098765324244019,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 13,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19544503.618477717,
+      "igd_plus": 2.8280866133092704,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 13,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05428100138781461,
+      "source_decision_distance": 0.010312590070501282,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20450826.509124123,
+      "igd_plus": 0.849296696516219,
+      "hypervolume_gain": 906322.8906464055,
+      "igd_plus_improvement": 1.9787899167930514,
+      "negative_migration": false,
+      "recovery_evaluations": 120
+    },
+    {
+      "target_index": 13,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05728805537293546,
+      "source_decision_distance": 0.02248709371064959,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21637456.889741115,
+      "igd_plus": 0.3697724668456682,
+      "hypervolume_gain": 2092953.2712633982,
+      "igd_plus_improvement": 2.4583141464636022,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 13,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05152962437383738,
+      "source_decision_distance": 0.036662352595749376,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18477284.120004036,
+      "igd_plus": 5.6262500517391025,
+      "hypervolume_gain": -1067219.4984736815,
+      "igd_plus_improvement": -2.798163438429832,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 13,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05428100138781461,
+      "source_decision_distance": 0.010312590070501282,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20450826.509124123,
+      "igd_plus": 0.849296696516219,
+      "hypervolume_gain": 906322.8906464055,
+      "igd_plus_improvement": 1.9787899167930514,
+      "negative_migration": false,
+      "recovery_evaluations": 120
+    },
+    {
+      "target_index": 14,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4474188.202102056,
+      "igd_plus": 1.7166194826215264,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 14,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05503754173179235,
+      "source_decision_distance": 0.04023996288339847,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3419828.666825037,
+      "igd_plus": 30.650778760331917,
+      "hypervolume_gain": -1054359.5352770188,
+      "igd_plus_improvement": -28.934159277710393,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 14,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.0598479742999235,
+      "source_decision_distance": 0.02547319897110036,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4650498.640709277,
+      "igd_plus": 0.3672090575893918,
+      "hypervolume_gain": 176310.43860722147,
+      "igd_plus_improvement": 1.3494104250321346,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 14,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05430027377801226,
+      "source_decision_distance": 0.009939215921064769,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4026001.4048099574,
+      "igd_plus": 9.138510009361744,
+      "hypervolume_gain": -448186.7972920984,
+      "igd_plus_improvement": -7.421890526740217,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 14,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05430027377801226,
+      "source_decision_distance": 0.009939215921064769,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4026001.4048099574,
+      "igd_plus": 9.138510009361744,
+      "hypervolume_gain": -448186.7972920984,
+      "igd_plus_improvement": -7.421890526740217,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 15,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 5579222.295671851,
+      "igd_plus": 1.193846280829718,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 15,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05148049005502682,
+      "source_decision_distance": 0.010066229530460808,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3065553.9176815595,
+      "igd_plus": 26.21009716583431,
+      "hypervolume_gain": -2513668.377990292,
+      "igd_plus_improvement": -25.01625088500459,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 15,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05716416342630648,
+      "source_decision_distance": 0.026076555476792374,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3604844.138180946,
+      "igd_plus": 16.315960830368905,
+      "hypervolume_gain": -1974378.1574909054,
+      "igd_plus_improvement": -15.122114549539187,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 15,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05148049005502682,
+      "source_decision_distance": 0.010066229530460808,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3065553.9176815595,
+      "igd_plus": 26.21009716583431,
+      "hypervolume_gain": -2513668.377990292,
+      "igd_plus_improvement": -25.01625088500459,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 15,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.05148049005502682,
+      "source_decision_distance": 0.010066229530460808,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3065553.9176815595,
+      "igd_plus": 26.21009716583431,
+      "hypervolume_gain": -2513668.377990292,
+      "igd_plus_improvement": -25.01625088500459,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 16,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19619448.14724027,
+      "igd_plus": 0.8725265677786259,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 16,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04927352020733227,
+      "source_decision_distance": 0.011658975386968695,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18810914.51370709,
+      "igd_plus": 1.6856484341834348,
+      "hypervolume_gain": -808533.6335331798,
+      "igd_plus_improvement": -0.8131218664048089,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 16,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05554785777342966,
+      "source_decision_distance": 0.026783150880852497,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 20657004.88708867,
+      "igd_plus": 0.2689188389951552,
+      "hypervolume_gain": 1037556.7398484014,
+      "igd_plus_improvement": 0.6036077287834707,
+      "negative_migration": false,
+      "recovery_evaluations": 24
+    },
+    {
+      "target_index": 16,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04927352020733227,
+      "source_decision_distance": 0.011658975386968695,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18810914.51370709,
+      "igd_plus": 1.6856484341834348,
+      "hypervolume_gain": -808533.6335331798,
+      "igd_plus_improvement": -0.8131218664048089,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 16,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04927352020733227,
+      "source_decision_distance": 0.011658975386968695,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18810914.51370709,
+      "igd_plus": 1.6856484341834348,
+      "hypervolume_gain": -808533.6335331798,
+      "igd_plus_improvement": -0.8131218664048089,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 17,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 2359149.0936819194,
+      "igd_plus": 45.11710500023039,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 17,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05283572435607076,
+      "source_decision_distance": 0.027435820863554738,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4199246.07967617,
+      "igd_plus": 0.6068855685417383,
+      "hypervolume_gain": 1840096.9859942505,
+      "igd_plus_improvement": 44.510219431688654,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 17,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05283572435607076,
+      "source_decision_distance": 0.027435820863554738,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4199246.07967617,
+      "igd_plus": 0.6068855685417383,
+      "hypervolume_gain": 1840096.9859942505,
+      "igd_plus_improvement": 44.510219431688654,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 17,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04709987667123157,
+      "source_decision_distance": 0.011044218203570969,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 2510985.31887635,
+      "igd_plus": 39.91199469370088,
+      "hypervolume_gain": 151836.22519443044,
+      "igd_plus_improvement": 5.205110306529505,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 17,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04709987667123157,
+      "source_decision_distance": 0.011044218203570969,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 2510985.31887635,
+      "igd_plus": 39.91199469370088,
+      "hypervolume_gain": 151836.22519443044,
+      "igd_plus_improvement": 5.205110306529505,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 18,
+      "constraint_level": "extreme",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4468269.603825771,
+      "igd_plus": 0.649157634673125,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 18,
+      "constraint_level": "extreme",
+      "strategy": "random_migration",
+      "selected_source_index": 1,
+      "source_global_distance": 0.05801669876241239,
+      "source_decision_distance": 0.045009542143104736,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4122974.3322392767,
+      "igd_plus": 3.369168032959318,
+      "hypervolume_gain": -345295.2715864945,
+      "igd_plus_improvement": -2.720010398286193,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 18,
+      "constraint_level": "extreme",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05591028982767331,
+      "source_decision_distance": 0.03049672745323515,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 2792499.5967211886,
+      "igd_plus": 31.68389322724243,
+      "hypervolume_gain": -1675770.0071045826,
+      "igd_plus_improvement": -31.034735592569305,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 18,
+      "constraint_level": "extreme",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.047269058009135195,
+      "source_decision_distance": 0.012212939435219025,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3017294.632537639,
+      "igd_plus": 22.863074834383916,
+      "hypervolume_gain": -1450974.9712881325,
+      "igd_plus_improvement": -22.213917199710792,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 18,
+      "constraint_level": "extreme",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.047269058009135195,
+      "source_decision_distance": 0.012212939435219025,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3017294.632537639,
+      "igd_plus": 22.863074834383916,
+      "hypervolume_gain": -1450974.9712881325,
+      "igd_plus_improvement": -22.213917199710792,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 19,
+      "constraint_level": "normal",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 21298261.63497578,
+      "igd_plus": 0.5168620111127031,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 19,
+      "constraint_level": "normal",
+      "strategy": "random_migration",
+      "selected_source_index": 3,
+      "source_global_distance": 0.07618622648135209,
+      "source_decision_distance": 0.05297474825866402,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 17185700.665304616,
+      "igd_plus": 9.114062363960311,
+      "hypervolume_gain": -4112560.9696711637,
+      "igd_plus_improvement": -8.597200352847608,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 19,
+      "constraint_level": "normal",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.05813061351201617,
+      "source_decision_distance": 0.03307135328181259,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 18766758.080831714,
+      "igd_plus": 3.4322489800535556,
+      "hypervolume_gain": -2531503.554144066,
+      "igd_plus_improvement": -2.9153869689408527,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 19,
+      "constraint_level": "normal",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04707186909178281,
+      "source_decision_distance": 0.01510950293340843,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19637392.575490408,
+      "igd_plus": 0.8059597133807606,
+      "hypervolume_gain": -1660869.0594853722,
+      "igd_plus_improvement": -0.2890977022680574,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 19,
+      "constraint_level": "normal",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.04707186909178281,
+      "source_decision_distance": 0.01510950293340843,
+      "evaluation_count": 264,
+      "feasible_rate": 1.0,
+      "hypervolume": 19637392.575490408,
+      "igd_plus": 0.8059597133807606,
+      "hypervolume_gain": -1660869.0594853722,
+      "igd_plus_improvement": -0.2890977022680574,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 20,
+      "constraint_level": "tight",
+      "strategy": "cold_start",
+      "selected_source_index": null,
+      "source_global_distance": null,
+      "source_decision_distance": null,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4524351.222850327,
+      "igd_plus": 4.295550902428479,
+      "hypervolume_gain": 0.0,
+      "igd_plus_improvement": 0.0,
+      "negative_migration": false,
+      "recovery_evaluations": 0
+    },
+    {
+      "target_index": 20,
+      "constraint_level": "tight",
+      "strategy": "random_migration",
+      "selected_source_index": 3,
+      "source_global_distance": 0.07145366652357817,
+      "source_decision_distance": 0.04871900111060112,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3142593.6461012387,
+      "igd_plus": 44.16343564429152,
+      "hypervolume_gain": -1381757.5767490887,
+      "igd_plus_improvement": -39.86788474186304,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 20,
+      "constraint_level": "tight",
+      "strategy": "direct_inheritance",
+      "selected_source_index": 0,
+      "source_global_distance": 0.04994270400089895,
+      "source_decision_distance": 0.030136265758917393,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 3516413.5685498444,
+      "igd_plus": 30.27508995612223,
+      "hypervolume_gain": -1007937.654300483,
+      "igd_plus_improvement": -25.97953905369375,
+      "negative_migration": true,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 20,
+      "constraint_level": "tight",
+      "strategy": "global_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.042793861857005816,
+      "source_decision_distance": 0.014267307339137336,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4771291.848940097,
+      "igd_plus": 0.3962061785593768,
+      "hypervolume_gain": 246940.62608976942,
+      "igd_plus_improvement": 3.899344723869102,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    },
+    {
+      "target_index": 20,
+      "constraint_level": "tight",
+      "strategy": "decision_distance_transfer",
+      "selected_source_index": 2,
+      "source_global_distance": 0.042793861857005816,
+      "source_decision_distance": 0.014267307339137336,
+      "evaluation_count": 264,
+      "feasible_rate": 0.0,
+      "hypervolume": 4771291.848940097,
+      "igd_plus": 0.3962061785593768,
+      "hypervolume_gain": 246940.62608976942,
+      "igd_plus_improvement": 3.899344723869102,
+      "negative_migration": false,
+      "recovery_evaluations": null
+    }
+  ]
+}
