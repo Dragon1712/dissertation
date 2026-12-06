@@ -1,362 +1,60 @@
-"""Run the week-six weather-distance and transfer-benefit experiment."""
+"""Week 6 v2: paired distance/transfer relationship and cooperative operator test."""
+from week67_common import *
+import argparse
 
-from __future__ import annotations
-
-import json
-from pathlib import Path
-import sys
-
-import numpy as np
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from shipopt import (  # noqa: E402
-    EnsembleVoyageEvaluator,
-    NSGA2,
-    NSGA2Config,
-    RouteSpeedProblem,
-    VesselModel,
-    check_weather_data_feasibility,
-    decision_related_weather_distance,
-    global_weather_distance,
-    make_controlled_ensemble,
-    spearman_rank_correlation,
-)
-from shipopt.environment import WeatherField  # noqa: E402
-from shipopt.metrics import hypervolume, igd_plus, nondominated_mask  # noqa: E402
+# Keep imports used by the original week6/7 unit tests available.
+PAIR_SPECS=tuple(dict(pair=i, shift_mode='route' if i%2 else 'off_route',
+    amplitude=.4+.15*((i-1)//2), temporal_variability=(.5,1.5,3.,3.)[((i-1)//8)]) for i in range(1,33))
 
 
-REFERENCE_POINT = np.array([1000.0, 100.0, 1200.0])
-PAIR_SPECS = tuple(
-    {
-        "pair": index,
-        "source_seed": 7000 + index,
-        "target_seed": 7000 + index,
-        "source_variability": 0.5,
-        "target_variability": 0.5,
-        "shift_mode": "route" if index % 2 else "off_route",
-        "shift_amplitude": 0.4 + 0.12 * index,
-    }
-    for index in range(1, 33)
-)
+def run_pair(spec,population_size=POPULATION_SIZE,generations=GENERATIONS,scenario_count=12):
+    i=spec['pair']; n=population_size; budget=n*(generations+1)
+    source,sf=build_problem(7000+(i-1)//2,spec['temporal_variability'],scenario_count)
+    tf=apply_weather_shift(sf,spec['shift_mode'],spec['amplitude'])
+    target=build_problem_from_fields(source.evaluator.grid,tf)
+    archive=source_archive(source,sf,8000+i,n,budget)
+    raw=[]
+    for name,problem in [('cold_start',target),('direct_inheritance',target),
+                         ('local_cooperative',CooperativeRouteSpeedProblem(target)),
+                         ('downstream_cooperative',DownstreamProblem(target))]:
+        if name=='cold_start': r=optimize(problem,8500+i,n,budget)
+        elif name=='direct_inheritance':
+            ledger=Budget(problem,budget)
+            checked=[ledger.evaluate(ind,'diagnosis_re_evaluation') for ind in archive['population']]
+            # No duplicate target re-evaluation: diagnostic outputs seed search directly.
+            r=optimize(problem,8500+i,n,budget,pre_evaluated=checked,ledger=ledger)
+            initial_rate=float(np.mean([ind.feasible for ind in checked]))
+            initial_shift=float(np.mean([np.linalg.norm((np.asarray(b.objectives)-a.objectives)/REFERENCE_POINT) for a,b in zip(archive['population'],checked)]))
+        else: r=optimize(problem,8500+i,n,budget,initial=archive['population'])
+        r.update(strategy=name,**spec); raw.append(r)
+    raw=evaluate_group(raw)
+    return dict(**spec,global_distance=global_distance(sf,tf),
+        decision_distance=decision_distance(sf,tf,archive['profiles']),
+        initial_target_feasible_rate=initial_rate,initial_objective_shift_mean=initial_shift,
+        historical_archive_evaluations=budget,historical_profile_scenario_voyages=n,
+        source_data_quality=check_weather_data_feasibility(sf,grid=source.evaluator.grid).feasible,
+        target_data_quality=check_weather_data_feasibility(tf,grid=target.evaluator.grid).feasible,runs=raw)
 
 
-def build_problem_from_fields(
-    grid, fields: tuple, arrival_window: tuple[float, float] = (0.0, 100.0)
-) -> RouteSpeedProblem:
-    evaluator = EnsembleVoyageEvaluator(
-        grid=grid,
-        weather_fields=fields,
-        vessel=VesselModel(),
-        cvar_alpha=0.90,
-        speed_bounds=(12.0, 20.0),
-    )
-    return RouteSpeedProblem(
-        evaluator=evaluator,
-        start=(120.0, 27.0),
-        end=(130.0, 27.0),
-        waypoint_layers=(
-            ((123.0, 26.0), (123.0, 27.0), (123.0, 28.0)),
-            ((126.0, 26.0), (126.0, 27.0), (126.0, 28.0)),
-            ((128.5, 26.0), (128.5, 27.0), (128.5, 28.0)),
-        ),
-        speed_bounds=(12.0, 20.0),
-        arrival_window=arrival_window,
-    )
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--smoke',action='store_true');p.add_argument('--pairs',type=int,default=32);p.add_argument('--population',type=int,default=24);p.add_argument('--generations',type=int,default=10);p.add_argument('--scenarios',type=int,default=12);a=p.parse_args()
+    if a.smoke: a.pairs,a.population,a.generations,a.scenarios=2,8,2,2
+    if not 1<=a.pairs<=32 or a.population<6 or a.generations<1 or a.scenarios<2: p.error('invalid experimental size')
+    pairs=[]
+    for spec in PAIR_SPECS[:a.pairs]:
+        pairs.append(run_pair(spec,a.population,a.generations,a.scenarios));print('week6 pair',spec['pair'],flush=True)
+    rows=[r for pair in pairs for r in pair['runs']]
+    correlations={}
+    for d in ('global_distance','decision_distance'):
+        for metric in ('hypervolume_gain','igd_plus_improvement'):
+            v=[(pair[d],next(r for r in pair['runs'] if r['strategy']=='direct_inheritance')[metric]) for pair in pairs]
+            v=[(x,y) for x,y in v if y is not None]
+            correlations[f'{d}_vs_{metric}']=dict(n=len(v),rho=spearman_rank_correlation(*zip(*v)) if len(v)>=2 else None)
+    report=dict(experiment='week6_revision_v2',smoke=a.smoke,data_type=DATA_TYPE,population_size=a.population,
+        generations=a.generations,scenario_count=a.scenarios,target_budget=a.population*(a.generations+1),
+        reference_point=REFERENCE_POINT.tolist(),weather_horizon_hours=120,summary=summarize_runs(rows),
+        by_variability={str(v):summarize_runs([r for r in rows if r['temporal_variability']==v]) for v in sorted({r['temporal_variability'] for r in rows})},
+        correlations=correlations,pairs=pairs)
+    save_report('week6_weather_distance_transfer_v2'+('_smoke' if a.smoke else '')+'.json',report)
 
-
-def build_problem(seed: int, temporal_variability: float) -> tuple[RouteSpeedProblem, tuple]:
-    grid, fields = make_controlled_ensemble(
-        scenario_count=12,
-        nx=31,
-        ny=21,
-        time_count=5,
-        seed=seed,
-        temporal_variability=temporal_variability,
-    )
-    return build_problem_from_fields(grid, fields), fields
-
-
-def apply_weather_shift(
-    fields: tuple, mode: str, amplitude: float
-) -> tuple[WeatherField, ...]:
-    """Apply a deterministic local perturbation for distance-discrimination tests."""
-
-    if mode not in {"route", "off_route", "global"}:
-        raise ValueError(f"unknown weather shift mode {mode}")
-    if amplitude < 0.0:
-        raise ValueError("amplitude must be non-negative")
-    shifted = []
-    for field in fields:
-        xx, yy = np.meshgrid(field.x, field.y)
-        if mode == "route":
-            mask = (yy >= 26.0) & (yy <= 28.5) & (xx >= 121.0) & (xx <= 129.5)
-        elif mode == "off_route":
-            mask = (yy >= 31.0) & (yy <= 34.0) & (xx >= 121.0) & (xx <= 129.5)
-        else:
-            mask = np.ones_like(xx, dtype=bool)
-        time_weight = 1.0 + 0.15 * np.sin(np.arange(len(field.times), dtype=float))
-        wind_speed = np.array(field.wind_speed, copy=True)
-        wave_height = np.array(field.wave_height, copy=True)
-        current_speed = np.array(field.current_speed, copy=True)
-        wind_direction = np.array(field.wind_direction, copy=True)
-        current_direction = np.array(field.current_direction, copy=True)
-        wind_speed += amplitude * time_weight[:, None, None] * mask[None, :, :]
-        wave_height += 0.08 * amplitude * mask[None, :, :]
-        current_speed += 0.03 * amplitude * mask[None, :, :]
-        wind_direction += 0.02 * amplitude * mask[None, :, :]
-        current_direction -= 0.01 * amplitude * mask[None, :, :]
-        shifted.append(
-            WeatherField(
-                x=field.x,
-                y=field.y,
-                times=field.times,
-                wind_speed=wind_speed,
-                wind_direction=wind_direction,
-                wave_height=wave_height,
-                current_speed=current_speed,
-                current_direction=current_direction,
-            )
-        )
-    return tuple(shifted)
-
-
-def apply_mixed_weather_shift(
-    fields: tuple, route_amplitude: float, off_route_amplitude: float
-) -> tuple[WeatherField, ...]:
-    """Apply different perturbation strengths on and away from the route corridor."""
-
-    if route_amplitude < 0.0 or off_route_amplitude < 0.0:
-        raise ValueError("shift amplitudes must be non-negative")
-    shifted = []
-    for field in fields:
-        xx, yy = np.meshgrid(field.x, field.y)
-        route_mask = (yy >= 26.0) & (yy <= 28.5) & (xx >= 121.0) & (xx <= 129.5)
-        off_route_mask = (yy >= 31.0) & (yy <= 34.0) & (xx >= 121.0) & (xx <= 129.5)
-        amplitude = (
-            route_amplitude * route_mask + off_route_amplitude * off_route_mask
-        )
-        time_weight = 1.0 + 0.15 * np.sin(np.arange(len(field.times), dtype=float))
-        wind_speed = np.array(field.wind_speed, copy=True)
-        wave_height = np.array(field.wave_height, copy=True)
-        current_speed = np.array(field.current_speed, copy=True)
-        wind_direction = np.array(field.wind_direction, copy=True)
-        current_direction = np.array(field.current_direction, copy=True)
-        wind_speed += time_weight[:, None, None] * amplitude[None, :, :]
-        wave_height += 0.08 * amplitude[None, :, :]
-        current_speed += 0.03 * amplitude[None, :, :]
-        wind_direction += 0.02 * amplitude[None, :, :]
-        current_direction -= 0.01 * amplitude[None, :, :]
-        shifted.append(
-            WeatherField(
-                x=field.x,
-                y=field.y,
-                times=field.times,
-                wind_speed=wind_speed,
-                wind_direction=wind_direction,
-                wave_height=wave_height,
-                current_speed=current_speed,
-                current_direction=current_direction,
-            )
-        )
-    return tuple(shifted)
-
-
-def route_time_profile(problem: RouteSpeedProblem, individual) -> tuple[list[tuple[float, float]], list[float], list[float]]:
-    route = problem.build_route(individual)
-    first_evaluator = problem.evaluator._evaluators[0]
-    voyage = first_evaluator.evaluate_voyage(
-        route,
-        individual.speeds,
-        departure_time=0.0,
-        arrival_window=problem.arrival_window,
-        validate_route=False,
-    )
-    sample_times = [0.0] + [leg.arrival_time for leg in voyage.legs]
-    distances = [
-        problem.evaluator.grid.distance(start, end)
-        for start, end in zip(route[:-1], route[1:])
-    ]
-    weights = [distances[0] / 2.0]
-    weights.extend(
-        (previous + following) / 2.0
-        for previous, following in zip(distances[:-1], distances[1:])
-    )
-    weights.append(distances[-1] / 2.0)
-    return route, sample_times, weights
-
-
-def summarize(values: list[float]) -> dict[str, float]:
-    array = np.asarray(values, dtype=float)
-    margin = 1.96 * (float(np.std(array, ddof=1)) / np.sqrt(len(array))) if len(array) > 1 else 0.0
-    return {
-        "mean": float(np.mean(array)),
-        "median": float(np.median(array)),
-        "std": float(np.std(array, ddof=1)) if len(array) > 1 else 0.0,
-        "min": float(np.min(array)),
-        "max": float(np.max(array)),
-        "ci95_low": float(np.mean(array) - margin),
-        "ci95_high": float(np.mean(array) + margin),
-    }
-
-
-def run_pair(spec: dict, population_size: int, generations: int) -> dict:
-    source_problem, source_fields = build_problem(
-        spec["source_seed"], spec["source_variability"]
-    )
-    target_problem, target_fields = build_problem(
-        spec["target_seed"], spec["target_variability"]
-    )
-    target_fields = apply_weather_shift(
-        target_fields, spec["shift_mode"], spec["shift_amplitude"]
-    )
-    target_problem = build_problem_from_fields(
-        target_problem.evaluator.grid, target_fields
-    )
-    config = NSGA2Config(
-        population_size=population_size,
-        generations=generations,
-        crossover_probability=0.90,
-        mutation_probability=1.0 / 7.0,
-        speed_mutation_std=0.8,
-        seed=8000 + spec["pair"],
-        reference_point=tuple(REFERENCE_POINT),
-    )
-    source_result = NSGA2(source_problem, config).run()
-    distance_values = []
-    for individual in source_result.population:
-        route, sample_times, weights = route_time_profile(source_problem, individual)
-        distance_values.append(
-            decision_related_weather_distance(
-                source_fields,
-                target_fields,
-                route,
-                sample_times,
-                weights,
-            )
-        )
-    target_initial_population = [
-        target_problem.evaluate(individual.clone())
-        for individual in source_result.population
-    ]
-    objective_scale = REFERENCE_POINT
-    objective_shifts = [
-        np.linalg.norm(
-            (np.asarray(target.objectives) - np.asarray(source.objectives))
-            / objective_scale
-        )
-        for source, target in zip(source_result.population, target_initial_population)
-    ]
-    cold_result = NSGA2(target_problem, config).run()
-    warm_result = NSGA2(target_problem, config).run(
-        initial_population=source_result.population
-    )
-    points = np.vstack(
-        [
-            np.asarray([item.objectives for item in cold_result.front], dtype=float),
-            np.asarray([item.objectives for item in warm_result.front], dtype=float),
-        ]
-    )
-    reference_front = points[nondominated_mask(points)]
-    cold_hv = hypervolume(
-        np.asarray([item.objectives for item in cold_result.front], dtype=float),
-        REFERENCE_POINT,
-    )
-    warm_hv = hypervolume(
-        np.asarray([item.objectives for item in warm_result.front], dtype=float),
-        REFERENCE_POINT,
-    )
-    cold_igd = igd_plus(
-        np.asarray([item.objectives for item in cold_result.front], dtype=float),
-        reference_front,
-    )
-    warm_igd = igd_plus(
-        np.asarray([item.objectives for item in warm_result.front], dtype=float),
-        reference_front,
-    )
-    return {
-        **spec,
-        "population_size": population_size,
-        "generations": generations,
-        "global_distance": global_weather_distance(source_fields, target_fields),
-        "decision_distance_mean": float(np.mean(distance_values)),
-        "decision_distance_median": float(np.median(distance_values)),
-        "decision_distance_max": float(np.max(distance_values)),
-        "initial_target_feasible_rate": float(
-            np.mean([individual.feasible for individual in target_initial_population])
-        ),
-        "initial_objective_shift_mean": float(np.mean(objective_shifts)),
-        "diagnostic_target_evaluations": len(target_initial_population),
-        "cold_hypervolume": float(cold_hv),
-        "warm_hypervolume": float(warm_hv),
-        "hypervolume_gain": float(warm_hv - cold_hv),
-        "cold_igd_plus": float(cold_igd),
-        "warm_igd_plus": float(warm_igd),
-        "igd_plus_improvement": float(cold_igd - warm_igd),
-        "cold_evaluation_count": cold_result.evaluation_count,
-        "warm_evaluation_count": warm_result.evaluation_count,
-        "warm_feasible_rate": float(
-            np.mean([individual.feasible for individual in warm_result.population])
-        ),
-        "negative_migration": bool(warm_hv < cold_hv or warm_igd > cold_igd),
-        "source_feasibility": check_weather_data_feasibility(
-            source_fields, grid=source_problem.evaluator.grid
-        ).feasible,
-        "target_feasibility": check_weather_data_feasibility(
-            target_fields, grid=target_problem.evaluator.grid
-        ).feasible,
-    }
-
-
-def main() -> None:
-    population_size = 24
-    generations = 10
-    rows = [run_pair(spec, population_size, generations) for spec in PAIR_SPECS]
-    global_distances = [row["global_distance"] for row in rows]
-    decision_distances = [row["decision_distance_mean"] for row in rows]
-    hv_gains = [row["hypervolume_gain"] for row in rows]
-    igd_gains = [row["igd_plus_improvement"] for row in rows]
-    summary = {
-        "pairs": len(rows),
-        "hypervolume_gain": summarize(hv_gains),
-        "igd_plus_improvement": summarize(igd_gains),
-        "negative_migration_rate": float(
-            np.mean([row["negative_migration"] for row in rows])
-        ),
-        "global_distance_vs_hv_gain_spearman": spearman_rank_correlation(
-            global_distances, hv_gains
-        ),
-        "decision_distance_vs_hv_gain_spearman": spearman_rank_correlation(
-            decision_distances, hv_gains
-        ),
-        "global_distance_vs_igd_gain_spearman": spearman_rank_correlation(
-            global_distances, igd_gains
-        ),
-        "decision_distance_vs_igd_gain_spearman": spearman_rank_correlation(
-            decision_distances, igd_gains
-        ),
-    }
-    report = {
-        "experiment": "week6_weather_distance_transfer_benefit",
-        "data_type": "controlled_synthetic_weather_ensemble",
-        "objective": "compare_global_and_decision_related_weather_distance",
-        "population_size": population_size,
-        "generations": generations,
-        "same_target_evaluation_budget": True,
-        "target_evaluations_per_run": population_size * (generations + 1),
-        "reference_point": REFERENCE_POINT.tolist(),
-        "summary": summary,
-        "data_feasibility": all(
-            row["source_feasibility"] and row["target_feasibility"] for row in rows
-        ),
-        "runs": rows,
-    }
-    output = ROOT / "results" / "week6_weather_distance_transfer.json"
-    output.parent.mkdir(exist_ok=True)
-    output.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(json.dumps({"summary": summary, "report": str(output)}, indent=2))
-
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__': main()
